@@ -16,7 +16,7 @@ test('暂停会阻止进度推进，恢复后两条路线独立完成',()=>{
 });
 test('刷新恢复语言、模式、暂停位置和现实任务',()=>{
  let stored=null;globalThis.localStorage={getItem:()=>stored,setItem:(_,value)=>{stored=value;}};
- const p={...initialProgress(),language:'de',mode:'mother',child:{index:1,completed:false,paused:true},adult:{step:2,completed:false,paused:true},tasks:[true,false,true]};
+ const p={...initialProgress(),appLanguage:'de',mode:'mother',child:{index:1,completed:false,paused:true},adult:{step:2,completed:false,paused:true},tasks:[true,false,true]};
  assert.equal(saveProgress(p),true);assert.deepEqual(loadProgress(),p);
 });
 test('损坏或异常数据安全恢复，不相信伪造的完成标记',()=>{

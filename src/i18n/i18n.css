@@ -1,0 +1,68 @@
+/* Multilingual layer.
+   - Language selectors in the header.
+   - Per-language font and line-height for Arabic/Persian (no external fonts are loaded).
+   - German learning text and the picturebook/map scenes always read left to right, even in RTL languages. */
+
+.language-selectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.language-selectors select {
+  min-height: 44px;
+  max-width: 150px;
+}
+
+:lang(ar),
+:lang(fa) {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  line-height: 1.9;
+}
+
+:lang(uk),
+:lang(ru),
+:lang(tr) {
+  font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+[lang='de'] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.adventure-map,
+.pb-scene {
+  direction: ltr;
+}
+
+/* Episode synopsis wraps naturally and follows the reading direction of the app language. */
+.pb-episode-synopsis {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* Narrow phones: keep the brand readable and move the language selectors onto their own row. */
+@media (max-width: 480px) {
+  .site-header {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .header-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .language-selectors {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .language-selectors select {
+    flex: 1 1 0;
+    max-width: none;
+    min-width: 0;
+  }
+}

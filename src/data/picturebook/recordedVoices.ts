@@ -6,6 +6,7 @@ export const recordedVoices: Record<string,string> = Object.fromEntries(
 
 export function recordingUrl(audioId:string):string {
   const supplied=recordingSources[audioId];
-  return '/picturebook/s01e01-sc01/audio/'+(supplied ?? audioId.replace(/\.mp3$/,'.wav'));
+  const scene=/^S01E01_(SC\d+)_/.exec(audioId)?.[1].toLowerCase() ?? 'sc01'; // effects (magic.wav…) live in SC01's folder
+  return '/picturebook/s01e01-'+scene+'/audio/'+(supplied ?? audioId.replace(/\.mp3$/,'.wav'));
 }
 

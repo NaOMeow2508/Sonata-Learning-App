@@ -14,5 +14,15 @@ export const recordingSources: Record<string,string> = {
   "S01E01_SC01_p08_child_01.mp3": "voices/13Kind.mp3",
   "S01E01_SC01_p09_staff_01.mp3": "voices/16Mann.mp3",
   "S01E01_SC01_p09_sonata_01.mp3": "voices/14Sonata.mp3",
-  "S01E01_SC01_p09_child_01.mp3": "voices/15Kind.mp3"
+  "S01E01_SC01_p09_child_01.mp3": "voices/15Kind.mp3",
+  "S01E01_SC02_p01_sonata_01.mp3": "voices/1sonata.mp3",
+  "S01E01_SC02_p02_sonata_01.mp3": "voices/2sonata.mp3",
+  "S01E01_SC02_p03_child_01.mp3": "voices/3linming.mp3",
+  "S01E01_SC02_p04_sonata_01.mp3": "voices/4sonata.mp3",
+  "S01E01_SC02_p05_child_01.mp3": "voices/5linming.mp3",
+  "S01E01_SC02_p06_sonata_01.mp3": "voices/6sonata.mp3",
+  "S01E01_SC02_p07_sonata_01.mp3": "voices/7sonata.mp3",
+  "S01E01_SC02_p08_sonata_01.mp3": "voices/8sonata.mp3",
+  "S01E01_SC02_p08_child_01.mp3": "voices/9linming.mp3",
+  "S01E01_SC02_p09_sonata_01.mp3": "voices/10sonata.mp3"
 };

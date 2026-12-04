@@ -6,14 +6,24 @@ export function parseReadingState(raw:string|null):ReadingState {
   try {
     const value = JSON.parse(raw || 'null');
     if (!value || typeof value !== 'object') return defaults;
-    return {page:Number.isInteger(value.page) && value.page>=0 && value.page<9 ? value.page:0,subtitles:value.subtitles==='reveal'?'reveal':'parallel',configured:value.configured===true,portraitDismissed:value.portraitDismissed===true};
+    return {page:validPage(value.page),subtitles:value.subtitles==='reveal'?'reveal':'parallel',configured:value.configured===true,portraitDismissed:value.portraitDismissed===true};
   } catch {return defaults;}
 }
-export function loadReadingState():ReadingState {
-  try {return parseReadingState(localStorage.getItem(picturebookKey));} catch {return parseReadingState(null);}
+const validPage=(page:unknown):number=>typeof page==='number' && Number.isInteger(page) && page>=0 && page<9 ? page:0;
+// pageKey: later scenes keep their own page; subtitle and portrait settings stay shared in picturebookKey.
+export function loadReadingState(pageKey?:string):ReadingState {
+  try {
+    const state=parseReadingState(localStorage.getItem(picturebookKey));
+    return pageKey?{...state,page:validPage(Number(localStorage.getItem(pageKey)))}:state;
+  } catch {return parseReadingState(null);}
 }
-export function saveReadingState(state:ReadingState):boolean {
-  try {localStorage.setItem(picturebookKey,JSON.stringify(state));return true;} catch {return false;}
+export function saveReadingState(state:ReadingState,pageKey?:string):boolean {
+  try {
+    if(!pageKey){localStorage.setItem(picturebookKey,JSON.stringify(state));return true;}
+    const {page,...settings}=state;
+    localStorage.setItem(picturebookKey,JSON.stringify({...parseReadingState(localStorage.getItem(picturebookKey)),...settings}));
+    localStorage.setItem(pageKey,String(page));return true;
+  } catch {return false;}
 }
 export function selectLocalVoice(voices:SpeechSynthesisVoice[],speaker:string):SpeechSynthesisVoice|undefined {
   const local = voices.filter(voice=>voice.localService && voice.lang.startsWith('de'));

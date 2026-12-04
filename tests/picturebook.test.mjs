@@ -90,7 +90,7 @@ test('第9页引导顺序为Sonata、小孩、工作人员，不改动原文数�
 
 import {recordingSources} from '../src/data/picturebook/recordingSources.ts';
 test('16段新角色配音映射完整并与提供的MP3逐字节相同',()=>{
- const lines=pages.flatMap(page=>page.lines);assert.equal(Object.keys(recordingSources).length,16);
+ const lines=pages.flatMap(page=>page.lines);assert.equal(Object.keys(recordingSources).filter(id=>id.includes('_SC01_')).length,16);
  for(const line of lines){const relative=recordingSources[line.audioId];assert.ok(relative);const filename=relative.split('/').pop();const role=line.speaker==='SONATA'?'sonata':line.speaker==='孩子'?'kind':'mann';assert.ok(filename.toLowerCase().includes(role));const actual=readFileSync(new URL('../public/picturebook/s01e01-sc01/audio/'+relative,import.meta.url));const original=readFileSync(new URL('../../project-hub/02_Episodes/E01_Waste_Sorting/Voice/C01/'+filename,import.meta.url));assert.ok(actual.equals(original));}
  assert.equal(recordingSources[pages[8].lines[1].audioId],'voices/14Sonata.mp3');
  assert.equal(recordingSources[pages[8].lines[2].audioId],'voices/15Kind.mp3');
@@ -105,4 +105,72 @@ test('播放器实际URL使用第8页13Kind和第9页15Kind配音',()=>{
  assert.equal(recordingUrl(pages[8].lines[0].audioId),'/picturebook/s01e01-sc01/audio/voices/16Mann.mp3');
  assert.equal(recordingUrl('magic.wav'),'/picturebook/s01e01-sc01/audio/magic.wav');
  assert.equal(recordingUrl('meow.wav'),'/picturebook/s01e01-sc01/audio/meow.wav');
+});
+
+// ---- SC02 ----
+import {pages as pages2,layouts as layouts2,keywords as keywords2} from '../src/data/picturebook/s01e01-sc02.ts';
+import {scenes} from '../src/data/picturebook/scenes.ts';
+const source2=new URL('../../project-hub/02_Episodes/E01_Waste_Sorting/AI_Release/S01E01_SC02_READY_FOR_AI_v1.2.md',import.meta.url);
+const hubArt=new URL('../../project-hub/03_Visual_Assets/绘本插图/S01E01/SC02/',import.meta.url);
+test('SC02：9 页插图存在、1920×1080，并与 Hub 原图逐字节相同',()=>{
+ assert.equal(pages2.length,9);
+ pages2.forEach((page,index)=>{const path=new URL('../public'+page.image,import.meta.url);assert.ok(existsSync(path));const png=readFileSync(path);assert.equal(png.readUInt32BE(16),1920);assert.equal(png.readUInt32BE(20),1080);assert.ok(png.equals(readFileSync(new URL(`${index+1}.png`,hubArt))));});
+});
+test('SC02：10 句中德对白逐字等于 v1.2 发布剧本且顺序一致',()=>{
+ const script=readFileSync(source2,'utf8');
+ const expected=[...script.matchAll(/\*\*([^*]+)\*\*[^\n]*\r?\nDE: (.+)\r?\nZH: (.+)/g)].map(m=>({speaker:m[1].replace(/（.*）/,''),de:m[2].trim(),zh:m[3].trim()}));
+ const actual=pages2.flatMap(page=>page.lines.map(({speaker,de,zh})=>({speaker,de,zh})));
+ assert.equal(expected.length,10);assert.deepEqual(actual,expected);
+});
+test('SC02：热点、气泡与页面一致并在画面内；重点词都出现在对白中',()=>{
+ assert.equal(layouts2.length,9);
+ pages2.forEach((page,index)=>{
+  const layout=layouts2[index];
+  assert.deepEqual(Object.keys(layout.hotspots).sort(),[...page.hotspots].sort());
+  for(const r of Object.values(layout.hotspots)){assert.ok(r.left>=0&&r.top>=0&&r.width>0&&r.height>0&&r.left+r.width<=100&&r.top+r.height<=100);}
+  for(const line of page.lines){assert.ok(layout.bubbles[line.speaker]);assert.ok(layout.hotspots[line.speaker==='SONATA'?'Sonata':line.speaker]);}
+ });
+ const text=pages2.flatMap(p=>p.lines.map(l=>l.de)).join(' ');
+ for(const word of keywords2)assert.ok(new RegExp('\\b'+word+'\\b').test(text),word);
+});
+test('SC02：场景注册表连接 SC01→SC02，SC02 独立保存页码',()=>{
+ const [a,b]=scenes;
+ assert.equal(a.next,b.route);assert.equal(b.next,undefined);
+ assert.equal(a.pageKey,undefined);assert.ok(b.pageKey);
+ let store={};globalThis.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v);}};
+ saveReadingState({page:4,subtitles:'reveal',configured:true,portraitDismissed:false});
+ saveReadingState({page:7,subtitles:'reveal',configured:true,portraitDismissed:false},b.pageKey);
+ assert.equal(loadReadingState().page,4);assert.equal(loadReadingState(b.pageKey).page,7);
+ assert.equal(loadReadingState(b.pageKey).subtitles,'reveal');
+ store[b.pageKey]='99';assert.equal(loadReadingState(b.pageKey).page,0);
+});
+
+test('SC02：10 段角色配音映射完整，与 Hub Voice/C02 逐字节相同，播放 URL 指向 SC02 目录',()=>{
+ const lines=pages2.flatMap(page=>page.lines);assert.equal(lines.length,10);
+ const seen=new Set();
+ for(const line of lines){
+  const relative=recordingSources[line.audioId];assert.ok(relative,line.audioId);
+  const filename=relative.split('/').pop();assert.ok(!seen.has(filename));seen.add(filename);
+  assert.ok(filename.toLowerCase().includes(line.speaker==='SONATA'?'sonata':'linming'),filename);
+  const actual=readFileSync(new URL('../public/picturebook/s01e01-sc02/audio/'+relative,import.meta.url));
+  assert.ok(actual.length>10000);
+  assert.ok(actual.equals(readFileSync(new URL('../../project-hub/02_Episodes/E01_Waste_Sorting/Voice/C02/'+filename,import.meta.url))));
+  assert.equal(recordingUrl(line.audioId),'/picturebook/s01e01-sc02/audio/'+relative);
+ }
+ assert.equal(recordingUrl('magic.wav'),'/picturebook/s01e01-sc01/audio/magic.wav');
+});
+
+test('SC02 音效：纸张热点在第 8、9 页，音效文件存在、有效 PCM 且不是静音，播放地址指向 SC02 目录',()=>{
+ const effects=scenes[1].effects;assert.deepEqual(Object.keys(effects),['7','8']);
+ for(const [pageIndex,byName] of Object.entries(effects)){
+  assert.ok(pages2[pageIndex].hotspots.includes('纸张'));
+  for(const file of Object.values(byName)){
+   const wav=readFileSync(new URL('../public/picturebook/s01e01-sc02/audio/'+file,import.meta.url));
+   assert.equal(wav.toString('ascii',0,4),'RIFF');assert.equal(wav.toString('ascii',8,12),'WAVE');
+   const length=wav.readUInt32LE(40);assert.ok(length>10000);
+   let peak=0;for(let i=44;i+1<44+length;i+=2)peak=Math.max(peak,Math.abs(wav.readInt16LE(i)));assert.ok(peak>2000,file);
+   assert.equal(recordingUrl(file),'/picturebook/s01e01-sc02/audio/'+file);
+  }
+ }
+ assert.equal(scenes[0].effects,undefined);
 });

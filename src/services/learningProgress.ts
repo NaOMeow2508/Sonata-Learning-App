@@ -1,6 +1,10 @@
-export type Route = 'home' | 'map' | 'story' | 'mother' | 'lesson' | 'tasks' | 'picturebook/s01e01-sc01' | 'picturebooks' | 'picturebooks/season-1' | 'picturebooks/season-2' | 'picturebooks/season-3' | 'picturebooks/season-4';
-export type Progress = {version:1;language:'zh'|'de';mode:'child'|'mother';child:{index:number;completed:boolean;paused:boolean};adult:{step:number;completed:boolean;paused:boolean};tasks:boolean[]};
-export const initialProgress = (): Progress => ({version:1,language:'zh',mode:'child',child:{index:0,completed:false,paused:false},adult:{step:0,completed:false,paused:false},tasks:[false,false,false]});
+export type Route = 'home' | 'map' | 'story' | 'mother' | 'lesson' | 'tasks' | 'picturebook/s01e01-sc01' | 'picturebook/s01e01-sc02' | 'picturebooks' | 'picturebooks/season-1' | 'picturebooks/season-2' | 'picturebooks/season-3' | 'picturebooks/season-4';
+import {isLang} from '../i18n/index.ts';
+import type {Lang} from '../i18n/index.ts';
+// appLanguage is the only stored language preference. Interface text, teaching translations and parent help all follow it.
+// The learning language is fixed to German and is not stored.
+export type Progress = {version:1;appLanguage:Lang;mode:'child'|'mother';child:{index:number;completed:boolean;paused:boolean};adult:{step:number;completed:boolean;paused:boolean};tasks:boolean[]};
+export const initialProgress = (): Progress => ({version:1,appLanguage:'zh',mode:'child',child:{index:0,completed:false,paused:false},adult:{step:0,completed:false,paused:false},tasks:[false,false,false]});
 export const storageKey = 'kleine-welten-v1';
 export function parseProgress(raw:string|null):Progress {
  const fallback=initialProgress();
@@ -8,7 +12,9 @@ export function parseProgress(raw:string|null):Progress {
   const p=JSON.parse(raw || 'null');if(p?.version!==1)return fallback;
   const bounded=(n:unknown,max:number)=>Number.isInteger(n)&&typeof n==='number'&&n>=0&&n<=max?n:0;
   const index=bounded(p.child?.index,3),step=bounded(p.adult?.step,4);
-  return {version:1,language:p.language==='de'?'de':'zh',mode:p.mode==='mother'?'mother':'child',child:{index,completed:index===3,paused:p.child?.paused===true&&index<3},adult:{step,completed:step===4,paused:p.adult?.paused===true&&step<4},tasks:Array.from({length:3},(_,i)=>p.tasks?.[i]===true)};
+  // Language preference order: appLanguage (current), then `language` (oldest single-language saves), then `familyLanguage` (dual-selector saves), then zh.
+  const appLanguage:Lang=[p.appLanguage,p.language,p.familyLanguage].find(isLang) ?? 'zh';
+  return {version:1,appLanguage,mode:p.mode==='mother'?'mother':'child',child:{index,completed:index===3,paused:p.child?.paused===true&&index<3},adult:{step,completed:step===4,paused:p.adult?.paused===true&&step<4},tasks:Array.from({length:3},(_,i)=>p.tasks?.[i]===true)};
  } catch{return fallback;}
 }
 export function loadProgress():Progress {try{return parseProgress(localStorage.getItem(storageKey));}catch{return initialProgress();}}
@@ -21,5 +27,5 @@ export function advanceAdult(p:Progress):Progress {
  if(p.adult.paused||p.adult.completed)return p;
  const step=Math.min(4,p.adult.step+1);return {...p,adult:{step,paused:false,completed:step===4}};
 }
-export function getRoute(hash:string):Route {const value=hash.replace(/^#\/?/,'');return ['home','map','story','mother','lesson','tasks','picturebook/s01e01-sc01','picturebooks','picturebooks/season-1','picturebooks/season-2','picturebooks/season-3','picturebooks/season-4'].includes(value)?value as Route:'home';}
+export function getRoute(hash:string):Route {const value=hash.replace(/^#\/?/,'');return ['home','map','story','mother','lesson','tasks','picturebook/s01e01-sc01','picturebook/s01e01-sc02','picturebooks','picturebooks/season-1','picturebooks/season-2','picturebooks/season-3','picturebooks/season-4'].includes(value)?value as Route:'home';}
 

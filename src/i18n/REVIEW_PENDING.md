@@ -1,0 +1,21 @@
+# 待人工语言审阅 / Translations pending human review
+
+Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
+
+- **zh 与 de**：原有教学内容与绘本原文，未改动。
+- **en、uk、tr、ru、ar、fa**：本轮新增，均为 AI 生成草稿，尚未经母语者审阅。
+
+## 审阅范围
+
+1. 界面文字：`copy(zh, de, {en, uk, tr, ru, ar, fa})` 形式，分布于 `App.tsx`、`pages/*.tsx`、`components/SpeakButton.tsx`、`data/content.ts`、`data/picturebookCatalog.ts`。
+2. 绘本界面文字：`data/picturebook/interfaceText.ts`。
+3. 绘本字幕译文（跟随界面语言）：`data/picturebook/lineTranslations.ts`（以 audioId 为键，16 句）。
+4. 词汇与句子释义（跟随界面语言；德语界面显示英文释义）：`data/content.ts` 中 `words[].gloss` 与 `sentences[].gloss`。
+5. 第一集故事简介（绘本目录卡片，2026-11-30 新增）：`data/picturebookCatalog.ts` 中 `s01e01.synopsis`。其中中文与德语为提供的原文，英、乌、土、俄、阿、波斯语为 AI 草稿，待审阅。
+
+## 需要特别注意
+
+- 儿童相关文本（绘本台词、儿童任务）的语气与用词，需由熟悉 3–7 岁儿童读物的母语者确认。
+- 德语专有名称（Papiertonne、Biotonne、Gelbe Tonne）保留德语，各语言未另行本地化；如需本地化，应由审阅者提出。
+- 阿拉伯语与波斯语的人名 Sonata、Marzipan 为音译，需确认是否采用其他写法。
+- 德语 UI 文案中的既有问题（“hervorgehobene Wörtern”“Ohne Automatische Untertiteln”）未改动，属于原有德语文本。
