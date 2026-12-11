@@ -85,7 +85,7 @@ test('每句对白在六种新增语言中都有译文，且键与绘本数据�
   const added=['en','uk','tr','ru','ar','fa'];
   const {pages:pages2}=await import('../src/data/picturebook/s01e01-sc02.ts');
   const ids=[...pages,...pages2].flatMap(page=>page.lines.map(line=>line.audioId));
-  assert.equal(ids.length,26);
+  assert.equal(ids.length,35);
   for(const id of ids){
     for(const lang of added)assert.ok(lineTranslations[id]?.[lang]?.trim(),`${id} missing ${lang}`);
   }

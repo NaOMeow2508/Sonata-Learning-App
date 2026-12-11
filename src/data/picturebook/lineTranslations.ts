@@ -137,28 +137,55 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   "S01E01_SC02_p02_sonata_01.mp3": {
     en: "My name is Sonata. And you?", uk: "Мене звати Sonata. А тебе?", tr: "Benim adım Sonata. Ya senin?", ru: "Меня зовут Sonata. А тебя?", ar: "اسمي سوناتا. وأنت؟", fa: "اسم من سوناتا است. تو چی؟"
   },
-  "S01E01_SC02_p03_child_01.mp3": {
+  "S01E01_SC02_p02_child_01.mp3": {
     en: "My name is Lin Ming.", uk: "Мене звати Лінь Мін.", tr: "Benim adım Lin Ming.", ru: "Меня зовут Линь Мин.", ar: "اسمي لين مينغ.", fa: "اسم من لین مینگ است."
   },
-  "S01E01_SC02_p04_sonata_01.mp3": {
+  "S01E01_SC02_p03_sonata_01.mp3": {
     en: "Hello, Lin Ming! I'm looking for my brother. His name is Marzipan.", uk: "Привіт, Лінь Мін! Я шукаю свого брата. Його звати Marzipan.", tr: "Merhaba, Lin Ming! Kardeşimi arıyorum. Adı Marzipan.", ru: "Привет, Линь Мин! Я ищу своего брата. Его зовут Marzipan.", ar: "مرحبًا يا لين مينغ! أنا أبحث عن أخي. اسمه مارزيبان.", fa: "سلام لین مینگ! دنبال برادرم می‌گردم. اسمش مارزیپان است."
   },
-  "S01E01_SC02_p05_child_01.mp3": {
+  "S01E01_SC02_p03_child_01.mp3": {
     en: "Where is he?", uk: "Де він?", tr: "O nerede?", ru: "Где он?", ar: "أين هو؟", fa: "او کجاست؟"
   },
-  "S01E01_SC02_p06_sonata_01.mp3": {
+  "S01E01_SC02_p03_sonata_02.mp3": {
     en: "I don't know.", uk: "Я не знаю.", tr: "Bilmiyorum.", ru: "Я не знаю.", ar: "لا أعرف.", fa: "نمی‌دانم."
   },
-  "S01E01_SC02_p07_sonata_01.mp3": {
+  "S01E01_SC02_p03_child_02.mp3": {
+    en: "Do you miss him?", uk: "Ти за ним сумуєш?", tr: "Onu özlüyor musun?", ru: "Ты скучаешь по нему?", ar: "هل تشتاق إليه؟", fa: "دلت برایش تنگ شده؟"
+  },
+  "S01E01_SC02_p04_sonata_01.mp3": {
+    en: "Yes. Very much.", uk: "Так. Дуже.", tr: "Evet. Çok.", ru: "Да. Очень.", ar: "نعم. كثيرًا.", fa: "آره. خیلی."
+  },
+  "S01E01_SC02_p05_sonata_01.mp3": {
     en: "Look! Something is glowing over there! That's his sign. He was here!", uk: "Дивись! Там щось світиться! Це його знак. Він був тут!", tr: "Bak! Orada bir şey parlıyor! Bu onun işareti. Buradaydı!", ru: "Смотри! Там что-то светится! Это его знак. Он был здесь!", ar: "انظر! هناك شيء يلمع! هذه علامته. لقد كان هنا!", fa: "ببین! آنجا چیزی می‌درخشد! این نشانهٔ اوست. او اینجا بوده!"
   },
+  "S01E01_SC02_p05_child_01.mp3": {
+    en: "Can you find him now?", uk: "Тепер ти можеш його знайти?", tr: "Şimdi onu bulabilir misin?", ru: "Теперь ты можешь его найти?", ar: "هل تستطيع العثور عليه الآن؟", fa: "حالا می‌توانی او را پیدا کنی؟"
+  },
+  "S01E01_SC02_p06_sonata_01.mp3": {
+    en: "Wait a moment!", uk: "Зачекай!", tr: "Bir dakika!", ru: "Подожди!", ar: "انتظر لحظة!", fa: "یک لحظه صبر کن!"
+  },
+  "S01E01_SC02_p07_sonata_01.mp3": {
+    en: "Oh no! Not again…", uk: "Ой ні! Знову…", tr: "Olamaz! Yine mi…", ru: "Ой нет! Опять…", ar: "يا للأسف! مرة أخرى…", fa: "وای نه! دوباره…"
+  },
+  "S01E01_SC02_p07_child_01.mp3": {
+    en: "What's wrong?", uk: "Що сталося?", tr: "Ne oldu?", ru: "Что случилось?", ar: "ما الخطب؟", fa: "چه شده؟"
+  },
   "S01E01_SC02_p08_sonata_01.mp3": {
-    en: "There is so much trash here. I can't find his trail.", uk: "Тут так багато сміття. Я не можу знайти його слід.", tr: "Burada çok fazla çöp var. İzini bulamıyorum.", ru: "Здесь так много мусора. Я не могу найти его след.", ar: "هنا الكثير من القمامة. لا أستطيع العثور على أثره.", fa: "اینجا خیلی زباله هست. ردّ او را پیدا نمی‌کنم."
+    en: "My magic is too weak. I can't find his trail.", uk: "Моя магія надто слабка. Я не можу знайти його слід.", tr: "Büyüm çok zayıf. İzini bulamıyorum.", ru: "Моя магия слишком слабая. Я не могу найти его след.", ar: "سحري ضعيف جدًا. لا أستطيع العثور على أثره.", fa: "جادوی من خیلی ضعیف است. ردّ او را پیدا نمی‌کنم."
   },
   "S01E01_SC02_p08_child_01.mp3": {
-    en: "What do we do now?", uk: "Що нам тепер робити?", tr: "Şimdi ne yapacağız?", ru: "Что нам теперь делать?", ar: "ماذا نفعل الآن؟", fa: "حالا چه کار کنیم؟"
+    en: "Why?", uk: "Чому?", tr: "Neden?", ru: "Почему?", ar: "لماذا؟", fa: "چرا؟"
+  },
+  "S01E01_SC02_p08_mystery_01.mp3": {
+    en: "Hello? Is anyone there?", uk: "Алло? Тут хтось є?", tr: "Merhaba? Orada kimse var mı?", ru: "Эй? Здесь кто-нибудь есть?", ar: "مرحبًا؟ هل هناك أحد؟", fa: "الو؟ کسی اینجاست؟"
+  },
+  "S01E01_SC02_p09_child_01.mp3": {
+    en: "Who is speaking?", uk: "Хто це говорить?", tr: "Kim konuşuyor?", ru: "Кто говорит?", ar: "من الذي يتكلم؟", fa: "کی حرف می‌زند؟"
   },
   "S01E01_SC02_p09_sonata_01.mp3": {
     en: "First, let's listen. Very quietly.", uk: "Спершу послухаймо. Дуже тихо.", tr: "Önce dinleyelim. Çok sessizce.", ru: "Сначала послушаем. Совсем тихо.", ar: "لنستمع أولًا. بهدوء تام.", fa: "اول گوش بدهیم. خیلی آرام."
+  },
+  "S01E01_SC02_p09_mystery_01.mp3": {
+    en: "Me. Down here!", uk: "Я. Тут, внизу!", tr: "Benim. Aşağıda!", ru: "Я. Здесь, внизу!", ar: "أنا. هنا في الأسفل!", fa: "من. اینجا پایین!"
   }
 };

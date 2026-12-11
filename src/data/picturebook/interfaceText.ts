@@ -132,9 +132,9 @@ export const picturebookText:Record<string,Copy> = {
     de: "Nächste Seite",
     en: "Next page", uk: "Наступна сторінка", tr: "Sonraki sayfa", ru: "Следующая страница", ar: "الصفحة التالية", fa: "صفحهٔ بعدی"
   },
-  "纸张": {
-    zh: "纸张", de: "Papier",
-    en: "Paper", uk: "Папір", tr: "Kâğıt", ru: "Бумага", ar: "ورقة", fa: "کاغذ"
+  "神秘声音": {
+    zh: "神秘声音", de: "Geheimnisvolle Stimme",
+    en: "Mysterious voice", uk: "Таємничий голос", tr: "Gizemli ses", ru: "Таинственный голос", ar: "صوت غامض", fa: "صدای اسرارآمیز"
   },
   "孩子": {
     zh: "孩子",

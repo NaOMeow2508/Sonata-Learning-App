@@ -17,12 +17,21 @@ export const recordingSources: Record<string,string> = {
   "S01E01_SC01_p09_child_01.mp3": "voices/15Kind.mp3",
   "S01E01_SC02_p01_sonata_01.mp3": "voices/1sonata.mp3",
   "S01E01_SC02_p02_sonata_01.mp3": "voices/2sonata.mp3",
+  "S01E01_SC02_p02_child_01.mp3": "voices/2linming.mp3",
+  "S01E01_SC02_p03_sonata_01.mp3": "voices/3sonata.mp3",
   "S01E01_SC02_p03_child_01.mp3": "voices/3linming.mp3",
+  "S01E01_SC02_p03_sonata_02.mp3": "voices/3sonata2.mp3",
+  "S01E01_SC02_p03_child_02.mp3": "voices/3linming2.mp3",
   "S01E01_SC02_p04_sonata_01.mp3": "voices/4sonata.mp3",
+  "S01E01_SC02_p05_sonata_01.mp3": "voices/5sonata.mp3",
   "S01E01_SC02_p05_child_01.mp3": "voices/5linming.mp3",
   "S01E01_SC02_p06_sonata_01.mp3": "voices/6sonata.mp3",
   "S01E01_SC02_p07_sonata_01.mp3": "voices/7sonata.mp3",
+  "S01E01_SC02_p07_child_01.mp3": "voices/7linming.mp3",
   "S01E01_SC02_p08_sonata_01.mp3": "voices/8sonata.mp3",
-  "S01E01_SC02_p08_child_01.mp3": "voices/9linming.mp3",
-  "S01E01_SC02_p09_sonata_01.mp3": "voices/10sonata.mp3"
+  "S01E01_SC02_p08_child_01.mp3": "voices/8linming.mp3",
+  "S01E01_SC02_p08_mystery_01.mp3": "voices/8mystery.mp3",
+  "S01E01_SC02_p09_child_01.mp3": "voices/9linming.mp3",
+  "S01E01_SC02_p09_sonata_01.mp3": "voices/9sonata.mp3",
+  "S01E01_SC02_p09_mystery_01.mp3": "voices/9mystery.mp3"
 };
