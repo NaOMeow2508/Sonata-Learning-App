@@ -187,5 +187,66 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   },
   "S01E01_SC02_p09_mystery_01.mp3": {
     en: "Me. Down here!", uk: "Я. Тут, внизу!", tr: "Benim. Aşağıda!", ru: "Я. Здесь, внизу!", ar: "أنا. هنا في الأسفل!", fa: "من. اینجا پایین!"
+  },
+  // SC03A (AI drafts, pending human language review)
+  "S01E01_SC03A_p01_child_01.mp3": {
+    en: "Who are you?", uk: "Хто ти?", tr: "Sen kimsin?", ru: "Кто ты?", ar: "من أنت؟", fa: "تو کی هستی؟"
+  },
+  "S01E01_SC03A_p02_papier_01.mp3": {
+    en: "I used to be a sheet of paper in a notebook.", uk: "Колись я був аркушем у зошиті.", tr: "Eskiden bir defterin yaprağıydım.", ru: "Раньше я был листом в тетради.", ar: "كنتُ ذات يوم ورقة في دفتر.", fa: "من قبلاً یک برگ توی یک دفتر بودم."
+  },
+  "S01E01_SC03A_p02_child_01.mp3": {
+    en: "In a notebook?", uk: "У зошиті?", tr: "Bir defterin içinde mi?", ru: "В тетради?", ar: "في دفتر؟", fa: "توی یک دفتر؟"
+  },
+  "S01E01_SC03A_p04_child_01.mp3": {
+    en: "And now?", uk: "А тепер?", tr: "Peki şimdi?", ru: "А теперь?", ar: "وماذا الآن؟", fa: "حالا چی؟"
+  },
+  "S01E01_SC03A_p04_papier_01.mp3": {
+    en: "Now I'm lying here. But I still have a wish!", uk: "Тепер я лежу тут. Але в мене ще є бажання!", tr: "Şimdi burada yatıyorum. Ama hâlâ bir dileğim var!", ru: "Теперь я лежу здесь. Но у меня ещё есть желание!", ar: "الآن أنا ملقاة هنا. لكن ما زال لديّ أمنية!", fa: "حالا اینجا افتاده‌ام. ولی هنوز یک آرزو دارم!"
+  },
+  "S01E01_SC03A_p04_child_02.mp3": {
+    en: "A wish?", uk: "Бажання?", tr: "Bir dilek mi?", ru: "Желание?", ar: "أمنية؟", fa: "یک آرزو؟"
+  },
+  "S01E01_SC03A_p04_papier_02.mp3": {
+    en: "I want to become new paper again. Maybe a page in a book!", uk: "Я хочу знову стати новим папером. Може, сторінкою в книжці!", tr: "Yeniden yeni bir kâğıt olmak istiyorum. Belki bir kitabın sayfası bile olurum!", ru: "Я хочу снова стать новой бумагой. Может быть, страницей в книге!", ar: "أريد أن أصبح ورقًا جديدًا من جديد. ربما صفحة في كتاب!", fa: "می‌خواهم دوباره کاغذ تازه بشوم. شاید یک صفحه از یک کتاب!"
+  },
+  "S01E01_SC03A_p04_child_03.mp3": {
+    en: "Is that possible?", uk: "Це можливо?", tr: "Bu mümkün mü?", ru: "Разве так можно?", ar: "هل هذا ممكن؟", fa: "مگر می‌شود؟"
+  },
+  "S01E01_SC03A_p05_child_01.mp3": {
+    en: "Can you make new paper from old paper?", uk: "Чи можна зі старого паперу зробити новий?", tr: "Eski kâğıttan yeni kâğıt yapılabilir mi?", ru: "Можно ли из старой бумаги сделать новую?", ar: "هل يمكن صنع ورق جديد من ورق قديم؟", fa: "می‌شود از کاغذ کهنه کاغذ نو ساخت؟"
+  },
+  "S01E01_SC03A_p05_staff_01.mp3": {
+    en: "Yes, of course! You can make new paper from old paper.", uk: "Так, звичайно! Зі старого паперу можна зробити новий.", tr: "Evet, elbette! Eski kâğıttan yeni kâğıt yapılabilir.", ru: "Да, конечно! Из старой бумаги можно сделать новую.", ar: "نعم، بالطبع! يمكن صنع ورق جديد من الورق القديم.", fa: "بله، البته! از کاغذ کهنه می‌شود کاغذ نو ساخت."
+  },
+  "S01E01_SC03A_p05_staff_02.mp3": {
+    en: "That's what the paper bin is for.", uk: "Саме для цього є контейнер для паперу.", tr: "Kâğıt kutusu bunun için var.", ru: "Для этого и есть контейнер для бумаги.", ar: "ولهذا توجد حاوية الورق.", fa: "برای همین سطل کاغذ وجود دارد."
+  },
+  "S01E01_SC03A_p06_child_01.mp3": {
+    en: "A newspaper! That's paper too!", uk: "Газета! Це теж папір!", tr: "Bir gazete! O da kâğıt!", ru: "Газета! Это тоже бумага!", ar: "جريدة! هذه أيضًا ورق!", fa: "یک روزنامه! این هم کاغذ است!"
+  },
+  "S01E01_SC03A_p07_child_01.mp3": {
+    en: "And this one too!", uk: "І оце теж!", tr: "Bu da öyle!", ru: "И это тоже!", ar: "وهذا أيضًا!", fa: "این هم همین‌طور!"
+  },
+  "S01E01_SC03A_p08_child_01.mp3": {
+    en: "Sonata! Look!", uk: "Sonata! Глянь!", tr: "Sonata! Bak!", ru: "Sonata! Смотри!", ar: "سوناتا! انظري!", fa: "سوناتا! نگاه کن!"
+  },
+  "S01E01_SC03A_p08_sonata_01.mp3": {
+    en: "What is it?", uk: "Що таке?", tr: "Ne oldu?", ru: "Что такое?", ar: "ماذا؟", fa: "چی شده؟"
+  },
+  "S01E01_SC03A_p08_child_02.mp3": {
+    en: "The lines! Can you see them?", uk: "Лінії! Ти їх бачиш?", tr: "Çizgiler! Onları görüyor musun?", ru: "Линии! Ты их видишь?", ar: "الخطوط! هل ترينها؟", fa: "خط‌ها! آن‌ها را می‌بینی؟"
+  },
+  "S01E01_SC03A_p08_sonata_02.mp3": {
+    en: "What lines?", uk: "Які лінії?", tr: "Hangi çizgiler?", ru: "Какие линии?", ar: "أي خطوط؟", fa: "کدام خط‌ها؟"
+  },
+  "S01E01_SC03A_p08_child_03.mp3": {
+    en: "Here! Between the paper and the newspaper!", uk: "Ось! Між папером і газетою!", tr: "Burada! Kâğıtla gazetenin arasında!", ru: "Вот! Между бумагой и газетой!", ar: "هنا! بين الورقة والجريدة!", fa: "اینجا! بین کاغذ و روزنامه!"
+  },
+  "S01E01_SC03A_p08_sonata_03.mp3": {
+    en: "I don't see anything.", uk: "Я нічого не бачу.", tr: "Ben hiçbir şey görmüyorum.", ru: "Я ничего не вижу.", ar: "لا أرى شيئًا.", fa: "من چیزی نمی‌بینم."
+  },
+  "S01E01_SC03A_p08_child_04.mp3": {
+    en: "But they are there …", uk: "Але вони там є…", tr: "Ama oradalar…", ru: "Но они там…", ar: "لكنها موجودة…", fa: "ولی آن‌ها همان‌جا هستند…"
   }
 };

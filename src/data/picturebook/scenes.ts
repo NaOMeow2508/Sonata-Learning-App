@@ -2,6 +2,7 @@ import {copy} from '../content.ts';
 import {picturebookSeason} from '../picturebookCatalog.ts';
 import * as sc01 from './s01e01-sc01.ts';
 import * as sc02 from './s01e01-sc02.ts';
+import * as sc03a from './s01e01-sc03a.ts';
 import {sceneLayouts} from './sceneLayouts.ts';
 import type {Region,BubbleAnchor} from './sceneLayouts.ts';
 
@@ -19,6 +20,7 @@ type Part = {pages:Page[];layouts:Layout[];keywords:string[]};
 const parts: Part[] = [
   {pages:sc01.pages,layouts:sceneLayouts,keywords:sc01.keywords},
   {pages:sc02.pages,layouts:sc02.layouts,keywords:sc02.keywords},
+  {pages:sc03a.pages,layouts:sc03a.layouts,keywords:sc03a.keywords},
 ];
 const episode = (id:string,route:string) => ({
   route,

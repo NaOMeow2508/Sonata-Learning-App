@@ -80,12 +80,11 @@ test('空白译文不会被当作有效翻译',()=>{
 });
 
 test('每句对白在六种新增语言中都有译文，且键与绘本数据一致',async()=>{
-  const {pages}=await import('../src/data/picturebook/s01e01-sc01.ts');
+  const {scenes}=await import('../src/data/picturebook/scenes.ts');
   const {lineTranslations}=await import('../src/data/picturebook/lineTranslations.ts');
   const added=['en','uk','tr','ru','ar','fa'];
-  const {pages:pages2}=await import('../src/data/picturebook/s01e01-sc02.ts');
-  const ids=[...pages,...pages2].flatMap(page=>page.lines.map(line=>line.audioId));
-  assert.equal(ids.length,35);
+  const ids=scenes.flatMap(scene=>scene.pages).flatMap(page=>page.lines.map(line=>line.audioId));
+  assert.equal(ids.length,55);assert.equal(new Set(ids).size,55);
   for(const id of ids){
     for(const lang of added)assert.ok(lineTranslations[id]?.[lang]?.trim(),`${id} missing ${lang}`);
   }

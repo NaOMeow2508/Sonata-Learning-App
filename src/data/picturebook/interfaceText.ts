@@ -122,6 +122,16 @@ export const picturebookText:Record<string,Copy> = {
     de: "Im Bilderbuch blättern",
     en: "Turn the pages", uk: "Гортання сторінок", tr: "Sayfa çevirme", ru: "Листать страницы", ar: "تقليب الصفحات", fa: "ورق زدن صفحه‌ها"
   },
+  "跳转到页码": {
+    zh: "跳转到页码",
+    de: "Zu Seite springen",
+    en: "Go to page", uk: "Перейти до сторінки", tr: "Sayfaya git", ru: "Перейти на страницу", ar: "الانتقال إلى الصفحة", fa: "رفتن به صفحه"
+  },
+  "阅读进度": {
+    zh: "阅读进度",
+    de: "Lesefortschritt",
+    en: "Reading progress", uk: "Прогрес читання", tr: "Okuma ilerlemesi", ru: "Прогресс чтения", ar: "تقدّم القراءة", fa: "پیشرفت خواندن"
+  },
   "上一页": {
     zh: "上一页",
     de: "Vorherige Seite",
@@ -135,6 +145,10 @@ export const picturebookText:Record<string,Copy> = {
   "神秘声音": {
     zh: "神秘声音", de: "Geheimnisvolle Stimme",
     en: "Mysterious voice", uk: "Таємничий голос", tr: "Gizemli ses", ru: "Таинственный голос", ar: "صوت غامض", fa: "صدای اسرارآمیز"
+  },
+  "纸张": {
+    zh: "纸张", de: "Papier",
+    en: "Paper", uk: "Папір", tr: "Kâğıt", ru: "Бумага", ar: "الورقة", fa: "کاغذ"
   },
   "孩子": {
     zh: "孩子",
