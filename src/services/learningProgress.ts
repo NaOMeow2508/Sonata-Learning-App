@@ -1,4 +1,4 @@
-export type Route = 'home' | 'map' | 'story' | 'mother' | 'lesson' | 'tasks' | 'picturebook/s01e01-sc01' | 'picturebook/s01e01-sc02' | 'picturebooks' | 'picturebooks/season-1' | 'picturebooks/season-2' | 'picturebooks/season-3' | 'picturebooks/season-4';
+export type Route = 'home' | 'map' | 'story' | 'mother' | 'lesson' | 'tasks' | 'picturebook/s01e01' | 'picturebooks' | 'picturebooks/season-1' | 'picturebooks/season-2' | 'picturebooks/season-3' | 'picturebooks/season-4';
 import {isLang} from '../i18n/index.ts';
 import type {Lang} from '../i18n/index.ts';
 // appLanguage is the only stored language preference. Interface text, teaching translations and parent help all follow it.
@@ -27,5 +27,5 @@ export function advanceAdult(p:Progress):Progress {
  if(p.adult.paused||p.adult.completed)return p;
  const step=Math.min(4,p.adult.step+1);return {...p,adult:{step,paused:false,completed:step===4}};
 }
-export function getRoute(hash:string):Route {const value=hash.replace(/^#\/?/,'');return ['home','map','story','mother','lesson','tasks','picturebook/s01e01-sc01','picturebook/s01e01-sc02','picturebooks','picturebooks/season-1','picturebooks/season-2','picturebooks/season-3','picturebooks/season-4'].includes(value)?value as Route:'home';}
+export function getRoute(hash:string):Route {const value=hash.replace(/^#\/?/,'').replace(/^(picturebook\/s01e01)-sc0[12]$/,'$1');return ['home','map','story','mother','lesson','tasks','picturebook/s01e01','picturebooks','picturebooks/season-1','picturebooks/season-2','picturebooks/season-3','picturebooks/season-4'].includes(value)?value as Route:'home';}
 

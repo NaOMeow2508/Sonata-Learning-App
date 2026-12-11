@@ -22,9 +22,9 @@ test('第 3–9 页中德对白逐字等于发布剧本且顺序一致',()=>{
 });
 test('家长选择、页码与横屏提示偏好可独立保存和恢复',()=>{
  let value=null;globalThis.localStorage={getItem:()=>value,setItem:(_,v)=>{value=v;}};
- const state={page:5,subtitles:'reveal',configured:true,portraitDismissed:true};assert.equal(saveReadingState(state),true);assert.deepEqual(loadReadingState(),state);
- assert.equal(parseReadingState('{bad').page,0);assert.equal(parseReadingState('{"page":99}').page,0);
- globalThis.localStorage={getItem(){throw Error();},setItem(){throw Error();}};assert.equal(saveReadingState(state),false);assert.equal(loadReadingState().page,0);
+ const state={page:5,subtitles:'reveal',configured:true,portraitDismissed:true};assert.equal(saveReadingState(state),true);assert.deepEqual(loadReadingState(9),state);
+ assert.equal(parseReadingState('{bad',9).page,0);assert.equal(parseReadingState('{"page":99}',9).page,0);
+ globalThis.localStorage={getItem(){throw Error();},setItem(){throw Error();}};assert.equal(saveReadingState(state),false);assert.equal(loadReadingState(9).page,0);
 });
 test('缺少本机德语语音时可安全退回文字并提供确认文案',()=>{
  assert.equal(selectLocalVoice([],'Sonata'),undefined);
@@ -34,7 +34,7 @@ test('缺少本机德语语音时可安全退回文字并提供确认文案',()=
  assert.notEqual(selectLocalVoice(voices,'孩子'),selectLocalVoice(voices,'工作人员'));
 });
 test('原六路由保留且绘本新路由可解析',()=>{
- for(const route of ['home','map','story','mother','lesson','tasks','picturebook/s01e01-sc01'])assert.equal(getRoute('#/'+route),route);
+ for(const route of ['home','map','story','mother','lesson','tasks','picturebook/s01e01'])assert.equal(getRoute('#/'+route),route);
 });
 
 import {sceneLayouts} from '../src/data/picturebook/sceneLayouts.ts';
@@ -137,16 +137,30 @@ test('SC02：热点、气泡与页面一致并在画面内；重点词都出现�
  const text=pages2.flatMap(p=>p.lines.map(l=>l.de)).join(' ');
  for(const word of keywords2)assert.ok(new RegExp('\\b'+word+'\\b').test(text),word);
 });
-test('SC02：场景注册表连接 SC01→SC02，SC02 独立保存页码',()=>{
- const [a,b]=scenes;
- assert.equal(a.next,b.route);assert.equal(b.next,undefined);
- assert.equal(a.pageKey,undefined);assert.ok(b.pageKey);
+test('一集一个完整故事：SC02 的页码接在 SC01 之后（第 10–18 页），页码连续且热点与页面一一对应',()=>{
+ assert.equal(scenes.length,1);
+ const [episode]=scenes;assert.equal(episode.route,'picturebook/s01e01');
+ assert.equal(episode.pages.length,18);assert.equal(episode.layouts.length,18);
+ assert.deepEqual(episode.pages.map(page=>page.id),Array.from({length:18},(_,index)=>index+1));
+ assert.deepEqual(episode.pages.slice(0,9).map(page=>page.image),pages.map(page=>page.image)); // SC01 pages keep their position
+ assert.deepEqual(episode.pages.slice(9).map(page=>page.image),pages2.map(page=>page.image));
+ assert.deepEqual(episode.pages.slice(9).map(page=>page.lines),pages2.map(page=>page.lines));
+ assert.deepEqual(episode.layouts.slice(9),layouts2);
+ for(const word of keywords2)assert.ok(episode.keywords.includes(word),word);
+ episode.pages.forEach((page,index)=>assert.deepEqual(Object.keys(episode.layouts[index].hotspots).sort(),[...page.hotspots].sort(),`page ${index+1}`));
+});
+test('旧版 SC02 单独保存的页码迁移为整集第 10–18 页，且只迁移一次',()=>{
  let store={};globalThis.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v);},removeItem:k=>{delete store[k];}};
- saveReadingState({page:4,subtitles:'reveal',configured:true,portraitDismissed:false});
- saveReadingState({page:7,subtitles:'reveal',configured:true,portraitDismissed:false},b.pageKey);
- assert.equal(loadReadingState().page,4);assert.equal(loadReadingState(b.pageKey).page,7);
- assert.equal(loadReadingState(b.pageKey).subtitles,'reveal');
- store[b.pageKey]='99';assert.equal(loadReadingState(b.pageKey).page,0);
+ store['kleine-welten-picturebook-v1-sc02-page']='3';
+ assert.equal(loadReadingState(18).page,12);assert.equal(store['kleine-welten-picturebook-v1-sc02-page'],undefined);
+ store['kleine-welten-picturebook-v1-sc02-page']='99';assert.equal(loadReadingState(18).page,0);
+});
+test('同一集共用一个页码：第 10–18 页可保存和恢复，越界页码回到第 1 页',()=>{
+ let store={};globalThis.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v);}};
+ saveReadingState({page:12,subtitles:'reveal',configured:true,portraitDismissed:false});
+ assert.equal(loadReadingState(18).page,12);assert.equal(loadReadingState(18).subtitles,'reveal');
+ assert.equal(loadReadingState(9).page,0);
+ saveReadingState({page:99,subtitles:'reveal',configured:true,portraitDismissed:false});assert.equal(loadReadingState(18).page,0);
 });
 test('SC02：19 段角色配音映射完整，与 Hub Voice/C02 逐字节相同，播放 URL 指向 SC02 目录',()=>{
  const lines=pages2.flatMap(page=>page.lines);assert.equal(lines.length,19);

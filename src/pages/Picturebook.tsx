@@ -15,7 +15,7 @@ export default function Picturebook({t,lang}:PageProps){
   const {keywords,pages,layouts:sceneLayouts}=scene;
   const last=pages.length-1;
   const keywordPattern=new RegExp('\\b('+keywords.join('|')+')\\b','g');
-  const [saved,setSaved] = useState(()=>loadReadingState(scene.pageKey));
+  const [saved,setSaved] = useState(()=>loadReadingState(pages.length));
   const pg=scene.legacy?saved.page:-1; // page index for SC01-only effects
   const guided=(pageIndex:number,count:number)=>scene.legacy?dialogueOrder(pageIndex,count):Array.from({length:count},(_,index)=>index);
   const [portrait,setPortrait] = useState(()=>innerHeight>innerWidth && !saved.portraitDismissed);
@@ -42,7 +42,7 @@ export default function Picturebook({t,lang}:PageProps){
   const page = pages[saved.page];
   const pageHeard = heardPage===saved.page ? heard : [];
   const pageHeardEffects = heardPage===saved.page ? heardEffects : [];
-  useEffect(()=>{setStorageOk(saveReadingState(saved,scene.pageKey));},[saved]);
+  useEffect(()=>{setStorageOk(saveReadingState(saved));},[saved]);
   useEffect(()=>()=>{recordedAudio.current?.pause();audioContext.current?.close();},[]);
   function stopRecording(){
     const audio=recordedAudio.current;
@@ -156,11 +156,11 @@ export default function Picturebook({t,lang}:PageProps){
     {!hidden&&!page.narration&&visible>0&&activeLine&&<div className="pb-click-subtitle" aria-live="polite">{renderLine(activeLine,activeIndex)}</div>}
     {!hidden&&page.narration&&<div className="pb-narration" aria-live="polite">{page.lines.slice(0,visible).map(renderLine)}</div>}
     {saved.subtitles==='parallel'&&!hidden&&!page.narration&&pageHeard.length>1&&<details className="pb-history"><summary>{t(c(`已读对白（${pageHeard.length}）`,`Gehörte Dialoge (${pageHeard.length})`,{en:`Dialogues heard (${pageHeard.length})`,uk:`Прослухані репліки (${pageHeard.length})`,tr:`Dinlenen diyaloglar (${pageHeard.length})`,ru:`Прослушанные реплики (${pageHeard.length})`,ar:`الحوارات المسموعة (${pageHeard.length})`,fa:`گفتگوهای شنیده‌شده (${pageHeard.length})`}))}</summary>{pageHeard.map(index=>renderLine(page.lines[index],index))}</details>}
-    {pageComplete&&<div className="pb-turn-hint" role="status">{t(saved.page===last?(scene.next?endHint.next:endHint.last):c('本页已听完！点击右箭头或左右滑动，继续故事。','Du hast diese Seite zu Ende gehört! Tippe auf den rechten Pfeil oder wische nach links oder rechts, um weiterzublättern.',{en:'You heard this whole page! Tap the right arrow or swipe left or right to continue the story.',uk:'Ви послухали всю сторінку! Натисніть праву стрілку або проведіть пальцем, щоб продовжити історію.',tr:'Bu sayfanın tamamını dinlediniz! Hikâyeye devam etmek için sağ oka dokunun ya da sola veya sağa kaydırın.',ru:'Вы прослушали всю страницу! Нажмите правую стрелку или проведите влево или вправо, чтобы продолжить историю.',ar:'استمعتِ إلى الصفحة كاملة! اضغطي السهم الأيمن أو اسحبي يمينًا أو يسارًا لمتابعة القصة.',fa:'کل این صفحه را گوش دادی! برای ادامهٔ داستان روی فلش راست بزن یا به چپ و راست بکش.'}))}</div>}
+    {pageComplete&&<div className="pb-turn-hint" role="status">{t(saved.page===last?endHint.last:c('本页已听完！点击右箭头或左右滑动，继续故事。','Du hast diese Seite zu Ende gehört! Tippe auf den rechten Pfeil oder wische nach links oder rechts, um weiterzublättern.',{en:'You heard this whole page! Tap the right arrow or swipe left or right to continue the story.',uk:'Ви послухали всю сторінку! Натисніть праву стрілку або проведіть пальцем, щоб продовжити історію.',tr:'Bu sayfanın tamamını dinlediniz! Hikâyeye devam etmek için sağ oka dokunun ya da sola veya sağa kaydırın.',ru:'Вы прослушали всю страницу! Нажмите правую стрелку или проведите влево или вправо, чтобы продолжить историю.',ar:'استمعتِ إلى الصفحة كاملة! اضغطي السهم الأيمن أو اسحبي يمينًا أو يسارًا لمتابعة القصة.',fa:'کل این صفحه را گوش دادی! برای ادامهٔ داستان روی فلش راست بزن یا به چپ و راست بکش.'}))}</div>}
     <nav className="pb-pagination" dir="ltr" aria-label={ui("绘本翻页")}><button disabled={!ready||saved.page===0} onClick={()=>turn(saved.page-1)} aria-label={ui("上一页")}>←</button><span dir="ltr">{saved.page+1} / {pages.length}{pageComplete&&saved.page===last?t(c(' · 完成',' · Geschafft',{en:' · Done',uk:' · Готово',tr:' · Tamam',ru:' · Готово',ar:' · تم',fa:' · تمام شد'})):''}</span><button className={pageComplete?'pb-next-ready':undefined} disabled={!ready||saved.page===last} onClick={()=>turn(saved.page+1)} aria-label={ui("下一页")}>→</button></nav>
     <div className="pb-dots" dir="ltr">{pages.map((_,index)=><button aria-label={t(c(`第 ${index+1} 页`,`Seite ${index+1}`,{en:`Page ${index+1}`,uk:`Сторінка ${index+1}`,tr:`Sayfa ${index+1}`,ru:`Страница ${index+1}`,ar:`الصفحة ${index+1}`,fa:`صفحه ${index+1}`}))} aria-current={index===saved.page?'page':undefined} disabled={!ready} key={index} onClick={()=>turn(index)}>{index===saved.page?'●':'○'}</button>)}</div>
 
-    {heard.length===page.lines.length&&saved.page===last&&<div className="pb-end">{scene.next&&<a href={'#/'+scene.next} onClick={()=>{const key=scenes.find(value=>value.route===scene.next)?.pageKey;try{if(key)localStorage.removeItem(key);}catch{/* storage blocked: reading still works */}}}>{t(endHint.nextLabel)}</a>}<button onClick={()=>turn(0)}>{t(c('再读一遍','Noch einmal lesen',{en:'Read again',uk:'Почитати ще раз',tr:'Tekrar oku',ru:'Прочитать ещё раз',ar:'اقرئي مرة أخرى',fa:'دوباره بخوان'}))}</button><a href="#/picturebooks/season-1">{t(c('返回目录','Zur Folgenübersicht',{en:'Back to episodes',uk:'Назад до списку епізодів',tr:'Bölüm listesine dön',ru:'Назад к списку серий',ar:'العودة إلى قائمة الحلقات',fa:'بازگشت به فهرست قسمت‌ها'}))}</a></div>}
+    {heard.length===page.lines.length&&saved.page===last&&<div className="pb-end"><button onClick={()=>turn(0)}>{t(c('再读一遍','Noch einmal lesen',{en:'Read again',uk:'Почитати ще раз',tr:'Tekrar oku',ru:'Прочитать ещё раз',ar:'اقرئي مرة أخرى',fa:'دوباره بخوان'}))}</button><a href="#/picturebooks/season-1">{t(c('返回目录','Zur Folgenübersicht',{en:'Back to episodes',uk:'Назад до списку епізодів',tr:'Bölüm listesine dön',ru:'Назад к списку серий',ar:'العودة إلى قائمة الحلقات',fa:'بازگشت به فهرست قسمت‌ها'}))}</a></div>}
     </>}
   </section>;
 }

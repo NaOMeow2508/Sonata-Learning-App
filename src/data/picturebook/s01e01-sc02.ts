@@ -58,5 +58,5 @@ export const layouts: Layout[] = [
   {hotspots:{Sonata:{left:26,top:29,width:41,height:64}},bubbles:{SONATA:{left:3,top:3,targetX:46,targetY:45}}},
   {hotspots:{Sonata:{left:9,top:28,width:41,height:66},孩子:{left:51,top:4,width:27,height:90}},bubbles:{SONATA:{left:3,top:3,targetX:30,targetY:50},孩子:{left:60,top:3,targetX:62,targetY:25}}},
   {hotspots:{Sonata:{left:46,top:49,width:24,height:42},孩子:{left:21,top:20,width:26,height:70},神秘声音:{left:63,top:23,width:19,height:55}},bubbles:{SONATA:{left:60,top:3,targetX:58,targetY:65},孩子:{left:3,top:3,targetX:33,targetY:35},神秘声音:{left:60,top:20,targetX:72,targetY:40}}},
-  {hotspots:{孩子:{left:15,top:3,width:28,height:94},Sonata:{left:57,top:33,width:37,height:63},神秘声音:{left:38,top:76,width:26,height:23}},bubbles:{孩子:{left:45,top:3,targetX:30,targetY:35},SONATA:{left:3,top:3,targetX:75,targetY:50},神秘声音:{left:3,top:20,targetX:50,targetY:85}}},
+  {hotspots:{孩子:{left:15,top:3,width:28,height:94},Sonata:{left:57,top:33,width:37,height:63},神秘声音:{left:36,top:66,width:32,height:34}},bubbles:{孩子:{left:45,top:3,targetX:30,targetY:35},SONATA:{left:3,top:3,targetX:75,targetY:50},神秘声音:{left:3,top:20,targetX:50,targetY:85}}},
 ];

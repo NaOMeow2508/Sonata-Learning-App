@@ -31,9 +31,14 @@ for (const route of ROUTE_IDS) {
   });
 }
 
+test('old per-scene picturebook links open the merged episode',()=>{
+  assert.equal(getRoute('#/picturebook/s01e01-sc01'), 'picturebook/s01e01');
+  assert.equal(getRoute('#/picturebook/s01e01-sc02'), 'picturebook/s01e01');
+});
+
 test('ROUTE_IDS matches the getRoute whitelist exactly (same set, same order)', () => {
   for (const id of ROUTE_IDS) assert.equal(getRoute('#/' + id), id);
   assert.equal(getRoute('#/unknown'), 'home');
-  assert.equal(getRoute('#/picturebook/s01e01-sc01/extra'), 'home');
-  assert.equal(ROUTE_IDS.length, 13);
+  assert.equal(getRoute('#/picturebook/s01e01/extra'), 'home');
+  assert.equal(ROUTE_IDS.length, 12);
 });
