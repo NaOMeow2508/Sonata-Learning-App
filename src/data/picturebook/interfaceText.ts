@@ -154,6 +154,10 @@ export const picturebookText:Record<string,Copy> = {
     zh: "果汁盒", de: "Saftpackung",
     en: "Juice carton", uk: "Пакет від соку", tr: "Meyve suyu kutusu", ru: "Пакет из-под сока", ar: "علبة العصير", fa: "بسته آب‌میوه"
   },
+  "香蕉皮": {
+    zh: "香蕉皮", de: "Bananenschale",
+    en: "Banana peel", uk: "Бананова шкірка", tr: "Muz kabuğu", ru: "Банановая кожура", ar: "قشر الموز", fa: "پوست موز"
+  },
   "孩子": {
     zh: "孩子",
     de: "Kind",

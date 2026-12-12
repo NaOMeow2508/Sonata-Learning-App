@@ -327,5 +327,36 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   },
   "S01E01_SC03B_p09_juice_02.mp3": {
     en: "Now you know me a little better.", uk: "Тепер ти знаєш мене трохи краще.", tr: "Artık beni biraz daha iyi tanıyorsun.", ru: "Теперь ты знаешь меня немного лучше.", ar: "الآن تعرفني أفضل قليلًا.", fa: "حالا مرا کمی بهتر می‌شناسی."
+  },
+  // SC03C (AI drafts, pending human language review)
+  "S01E01_SC03C_p01_banana_01.mp3": {
+    en: "Hello?! Did you forget about me?", uk: "Алло?! Ви що, забули про мене?", tr: "Alo?! Beni unuttunuz mu?", ru: "Эй?! Вы что, про меня забыли?", ar: "ألو؟! هل نسيتموني؟", fa: "هی؟! نکنه فراموشم کردید؟"
+  },
+  "S01E01_SC03C_p01_child_01.mp3": {
+    en: "A banana!", uk: "Банан!", tr: "Bir muz!", ru: "Банан!", ar: "موزة!", fa: "یک موز!"
+  },
+  "S01E01_SC03C_p01_banana_02.mp3": {
+    en: "Only the peel! Somebody already ate the banana.", uk: "Лише шкірка! Банан уже хтось з'їв.", tr: "Sadece kabuğu! Muzu çoktan biri yemiş.", ru: "Только кожура! Банан уже кто-то съел.", ar: "القشرة فقط! الموزة أكلها أحد منذ زمن.", fa: "فقط پوستش! موز را قبلاً کسی خورده."
+  },
+  "S01E01_SC03C_p01_child_02.mp3": {
+    en: "You are both yellow!", uk: "Ви обоє жовті!", tr: "İkiniz de sarısınız!", ru: "Вы оба жёлтые!", ar: "كلتاكما صفراء!", fa: "هر دوی شما زردید!"
+  },
+  "S01E01_SC03C_p01_banana_03.mp3": {
+    en: "Yes! But I'm not packaging.", uk: "Так! Але я не упаковка.", tr: "Evet! Ama ben bir ambalaj değilim.", ru: "Да! Но я не упаковка.", ar: "نعم! لكنني لستُ عبوة.", fa: "آره! ولی من بسته‌بندی نیستم."
+  },
+  "S01E01_SC03C_p01_child_03.mp3": {
+    en: "You're a peel.", uk: "Ти — шкірка.", tr: "Sen bir kabuksun.", ru: "Ты — кожура.", ar: "أنتِ قشرة.", fa: "تو یک پوستی."
+  },
+  "S01E01_SC03C_p02_child_01.mp3": {
+    en: "An apple core! An orange peel!", uk: "Огризок яблука! Шкірка апельсина!", tr: "Bir elma artığı! Bir portakal kabuğu!", ru: "Огрызок яблока! Апельсиновая корка!", ar: "بقايا تفاحة! قشر برتقالة!", fa: "ته‌مانده سیب! پوست پرتقال!"
+  },
+  "S01E01_SC03C_p03_banana_01.mp3": {
+    en: "Exactly! We are leftovers of fruit.", uk: "Саме так! Ми — залишки фруктів.", tr: "Aynen! Biz meyve artıklarıyız.", ru: "Точно! Мы — остатки фруктов.", ar: "بالضبط! نحن بقايا الفاكهة.", fa: "دقیقاً! ما باقی‌مانده‌های میوه‌ایم."
+  },
+  "S01E01_SC03C_p03_child_01.mp3": {
+    en: "The same color … but not the same thing.", uk: "Той самий колір… але не те саме.", tr: "Aynı renk… ama aynı şey değil.", ru: "Тот же цвет… но не то же самое.", ar: "اللون نفسه… لكنه ليس الشيء نفسه.", fa: "رنگ یکسان… ولی چیز یکسانی نیست."
+  },
+  "S01E01_SC03C_p03_banana_02.mp3": {
+    en: "Right!", uk: "Правильно!", tr: "Doğru!", ru: "Верно!", ar: "صحيح!", fa: "درست!"
   }
 };

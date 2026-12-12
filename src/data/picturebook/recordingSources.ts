@@ -79,5 +79,15 @@ export const recordingSources: Record<string,string> = {
   "S01E01_SC03B_p09_sonata_01.mp3": "voices/9sonata.mp3",
   "S01E01_SC03B_p09_child_01.mp3": "voices/9linming.mp3",
   "S01E01_SC03B_p09_juice_01.mp3": "voices/9packung.mp3",
-  "S01E01_SC03B_p09_juice_02.mp3": "voices/9packung2.mp3"
+  "S01E01_SC03B_p09_juice_02.mp3": "voices/9packung2.mp3",
+  "S01E01_SC03C_p01_banana_01.mp3": "voices/1banana.mp3",
+  "S01E01_SC03C_p01_child_01.mp3": "voices/1linming.mp3",
+  "S01E01_SC03C_p01_banana_02.mp3": "voices/1banana2.mp3",
+  "S01E01_SC03C_p01_child_02.mp3": "voices/1linming2.mp3",
+  "S01E01_SC03C_p01_banana_03.mp3": "voices/1banana3.mp3",
+  "S01E01_SC03C_p01_child_03.mp3": "voices/1linming3.mp3",
+  "S01E01_SC03C_p02_child_01.mp3": "voices/2linming.mp3",
+  "S01E01_SC03C_p03_banana_01.mp3": "voices/3banana.mp3",
+  "S01E01_SC03C_p03_child_01.mp3": "voices/3linming.mp3",
+  "S01E01_SC03C_p03_banana_02.mp3": "voices/3banana2.mp3"
 };
