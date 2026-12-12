@@ -150,6 +150,10 @@ export const picturebookText:Record<string,Copy> = {
     zh: "纸张", de: "Papier",
     en: "Paper", uk: "Папір", tr: "Kâğıt", ru: "Бумага", ar: "الورقة", fa: "کاغذ"
   },
+  "果汁盒": {
+    zh: "果汁盒", de: "Saftpackung",
+    en: "Juice carton", uk: "Пакет від соку", tr: "Meyve suyu kutusu", ru: "Пакет из-под сока", ar: "علبة العصير", fa: "بسته آب‌میوه"
+  },
   "孩子": {
     zh: "孩子",
     de: "Kind",

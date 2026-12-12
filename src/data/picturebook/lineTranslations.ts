@@ -248,5 +248,84 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   },
   "S01E01_SC03A_p08_child_04.mp3": {
     en: "But they are there …", uk: "Але вони там є…", tr: "Ama oradalar…", ru: "Но они там…", ar: "لكنها موجودة…", fa: "ولی آن‌ها همان‌جا هستند…"
+  },
+  // SC03B (AI drafts, pending human language review)
+  "S01E01_SC03B_p01_juice_01.mp3": {
+    en: "Hello! I'm still here too!", uk: "Привіт! Я теж ще тут!", tr: "Merhaba! Ben de hâlâ buradayım!", ru: "Эй! Я тоже ещё здесь!", ar: "مرحبًا! أنا أيضًا ما زلتُ هنا!", fa: "سلام! من هم هنوز اینجا هستم!"
+  },
+  "S01E01_SC03B_p01_child_01.mp3": {
+    en: "Who are you?", uk: "Хто ти?", tr: "Sen kimsin?", ru: "Кто ты?", ar: "من أنت؟", fa: "تو کی هستی؟"
+  },
+  "S01E01_SC03B_p02_juice_01.mp3": {
+    en: "I used to hold apple juice. Now I'm empty.", uk: "Колись у мені був яблучний сік. Тепер я порожній.", tr: "İçimde eskiden elma suyu vardı. Şimdi boşum.", ru: "Раньше во мне был яблочный сок. Теперь я пустой.", ar: "كان بداخلي عصير تفاح. الآن أنا فارغة.", fa: "قبلاً توی من آب سیب بود. حالا خالی‌ام."
+  },
+  "S01E01_SC03B_p03_child_01.mp3": {
+    en: "You have paper too!", uk: "У тебе теж є папір!", tr: "Sende de kâğıt var!", ru: "И у тебя есть бумага!", ar: "فيكِ ورق أيضًا!", fa: "تو هم کاغذ داری!"
+  },
+  "S01E01_SC03B_p03_juice_01.mp3": {
+    en: "Yes! Part of me is made of paper!", uk: "Так! Частина мене зроблена з паперу!", tr: "Evet! Bir parçam kâğıttan yapılmış!", ru: "Да! Часть меня сделана из бумаги!", ar: "نعم! جزء مني مصنوع من الورق!", fa: "آره! بخشی از من از کاغذ ساخته شده!"
+  },
+  "S01E01_SC03B_p03_child_02.mp3": {
+    en: "A part?", uk: "Частина?", tr: "Bir parça mı?", ru: "Часть?", ar: "جزء؟", fa: "بخشی؟"
+  },
+  "S01E01_SC03B_p03_juice_02.mp3": {
+    en: "Take a closer look!", uk: "Придивись уважніше!", tr: "Biraz daha dikkatli bak!", ru: "Посмотри повнимательнее!", ar: "انظر بتمعّن أكثر!", fa: "دقیق‌تر نگاه کن!"
+  },
+  "S01E01_SC03B_p04_child_01.mp3": {
+    en: "Could you please show me this?", uk: "Ви можете мені це показати, будь ласка?", tr: "Bana bunu gösterir misiniz, lütfen?", ru: "Вы не могли бы мне это показать?", ar: "هل يمكنك أن تُريني هذا، من فضلك؟", fa: "لطفاً می‌توانید این را به من نشان بدهید؟"
+  },
+  "S01E01_SC03B_p05_juice_01.mp3": {
+    en: "On the outside I'm made of cardboard. On the inside it's plastic.", uk: "Ззовні я з картону. Всередині — пластик.", tr: "Dışım karton. İçim plastik.", ru: "Снаружи я из картона. Внутри — пластик.", ar: "من الخارج أنا من الكرتون. ومن الداخل بلاستيك.", fa: "بیرونم از مقواست. درونم پلاستیک است."
+  },
+  "S01E01_SC03B_p06_child_01.mp3": {
+    en: "Plastic?", uk: "Пластик?", tr: "Plastik mi?", ru: "Пластик?", ar: "بلاستيك؟", fa: "پلاستیک؟"
+  },
+  "S01E01_SC03B_p06_child_02.mp3": {
+    en: "Ah! Plastic!", uk: "А! Пластик!", tr: "Ah! Plastik!", ru: "А! Пластик!", ar: "آه! بلاستيك!", fa: "آه! پلاستیک!"
+  },
+  "S01E01_SC03B_p06_juice_01.mp3": {
+    en: "Exactly!", uk: "Саме так!", tr: "Aynen!", ru: "Точно!", ar: "بالضبط!", fa: "دقیقاً!"
+  },
+  "S01E01_SC03B_p07_child_01.mp3": {
+    en: "A plastic bag! And a yogurt cup!", uk: "Поліетиленовий пакет! І стаканчик від йогурту!", tr: "Bir plastik poşet! Bir de yoğurt kabı!", ru: "Пластиковый пакет! И стаканчик из-под йогурта!", ar: "كيس بلاستيكي! وعلبة زبادي!", fa: "یک کیسه پلاستیکی! و یک ظرف ماست!"
+  },
+  "S01E01_SC03B_p07_child_02.mp3": {
+    en: "And a milk carton!", uk: "І пакет з-під молока!", tr: "Bir de süt kutusu!", ru: "И пакет из-под молока!", ar: "وعلبة حليب أيضًا!", fa: "و یک بسته شیر!"
+  },
+  "S01E01_SC03B_p07_juice_01.mp3": {
+    en: "The milk carton is a lot like me!", uk: "Пакет з-під молока дуже схожий на мене!", tr: "Süt kutusu bana çok benziyor!", ru: "Пакет из-под молока очень похож на меня!", ar: "علبة الحليب تشبهني كثيرًا!", fa: "بسته شیر خیلی شبیه من است!"
+  },
+  "S01E01_SC03B_p07_child_03.mp3": {
+    en: "You have paper and plastic!", uk: "У тебе є і папір, і пластик!", tr: "Sende hem kâğıt hem plastik var!", ru: "У тебя и бумага, и пластик!", ar: "فيكِ ورق وبلاستيك!", fa: "تو هم کاغذ داری هم پلاستیک!"
+  },
+  "S01E01_SC03B_p07_juice_02.mp3": {
+    en: "Yes! Both!", uk: "Так! І те, і те!", tr: "Evet! İkisi de!", ru: "Да! И то и другое!", ar: "نعم! كليهما!", fa: "آره! هر دو!"
+  },
+  "S01E01_SC03B_p07_sonata_01.mp3": {
+    en: "Do you see lines again?", uk: "Ти знову бачиш якісь лінії?", tr: "Yine çizgiler mi görüyorsun?", ru: "Ты снова видишь линии?", ar: "هل ترى الخطوط مرة أخرى؟", fa: "دوباره خط‌ها را می‌بینی؟"
+  },
+  "S01E01_SC03B_p08_child_01.mp3": {
+    en: "Yes! Now there are even more!", uk: "Так! Тепер їх ще більше!", tr: "Evet! Şimdi daha da çok!", ru: "Да! Теперь их ещё больше!", ar: "نعم! الآن صارت أكثر!", fa: "آره! حالا بیشترند!"
+  },
+  "S01E01_SC03B_p08_child_02.mp3": {
+    en: "But where do you belong?", uk: "Але куди ти належиш?", tr: "Peki sen nereye aitsin?", ru: "Но куда тебе нужно?", ar: "لكن إلى أين تنتمين؟", fa: "اما تو به کجا تعلق داری؟"
+  },
+  "S01E01_SC03B_p08_child_03.mp3": {
+    en: "To paper or to plastic?", uk: "До паперу чи до пластику?", tr: "Kâğıda mı, plastiğe mi?", ru: "К бумаге или к пластику?", ar: "إلى الورق أم إلى البلاستيك؟", fa: "به کاغذ یا به پلاستیک؟"
+  },
+  "S01E01_SC03B_p08_juice_01.mp3": {
+    en: "I don't know that either.", uk: "Цього я теж не знаю.", tr: "Bunu ben de bilmiyorum.", ru: "Этого я тоже не знаю.", ar: "هذا لا أعرفه أنا أيضًا.", fa: "این را من هم نمی‌دانم."
+  },
+  "S01E01_SC03B_p09_sonata_01.mp3": {
+    en: "Hm … That's not so simple at all.", uk: "Гм… Це зовсім не так просто.", tr: "Hm… Bu hiç de o kadar kolay değil.", ru: "Хм… Это вовсе не так просто.", ar: "هممم… الأمر ليس بهذه البساطة.", fa: "هوم… اصلاً این‌قدر ساده نیست."
+  },
+  "S01E01_SC03B_p09_child_01.mp3": {
+    en: "I thought you were only made of paper.", uk: "Я думав, що ти лише з паперу.", tr: "Senin sadece kâğıttan olduğunu sanmıştım.", ru: "Я думал, что ты только из бумаги.", ar: "ظننتُ أنكِ من الورق فقط.", fa: "فکر می‌کردم تو فقط از کاغذی."
+  },
+  "S01E01_SC03B_p09_juice_01.mp3": {
+    en: "You did see paper!", uk: "Але ж ти справді побачив папір!", tr: "Ama kâğıdı gerçekten gördün!", ru: "Но ты же действительно увидел бумагу!", ar: "لكنك رأيتَ الورق فعلًا!", fa: "ولی تو واقعاً کاغذ را دیدی!"
+  },
+  "S01E01_SC03B_p09_juice_02.mp3": {
+    en: "Now you know me a little better.", uk: "Тепер ти знаєш мене трохи краще.", tr: "Artık beni biraz daha iyi tanıyorsun.", ru: "Теперь ты знаешь меня немного лучше.", ar: "الآن تعرفني أفضل قليلًا.", fa: "حالا مرا کمی بهتر می‌شناسی."
   }
 };
