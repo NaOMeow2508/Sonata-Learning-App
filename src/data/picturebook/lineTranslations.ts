@@ -437,5 +437,117 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   },
   "S01E01_SC03D_p09_sonata_01.mp3": {
     en: "Not over yet …", uk: "Ще не закінчилась…", tr: "Henüz bitmedi…", ru: "Ещё не закончилась…", ar: "لم تنتهِ بعد…", fa: "هنوز تمام نشده…"
+  },
+  // SC03E (AI drafts, pending human language review)
+  "S01E01_SC03E_p01_child_01.mp3": {
+    en: "Can we help you?", uk: "Можемо тобі допомогти?", tr: "Sana yardım edebilir miyiz?", ru: "Можем мы тебе помочь?", ar: "هل يمكننا مساعدتك؟", fa: "می‌توانیم به تو کمک کنیم؟"
+  },
+  "S01E01_SC03E_p01_papier_01.mp3": {
+    en: "Oh yes! Please!", uk: "О так! Будь ласка!", tr: "Ah evet! Lütfen!", ru: "О да! Пожалуйста!", ar: "أوه نعم! من فضلكم!", fa: "آه بله! لطفاً!"
+  },
+  "S01E01_SC03E_p01_child_02.mp3": {
+    en: "There! The paper bin!", uk: "Ось! Контейнер для паперу!", tr: "İşte! Kâğıt kutusu!", ru: "Вот! Контейнер для бумаги!", ar: "هناك! حاوية الورق!", fa: "آنجاست! سطل کاغذ!"
+  },
+  "S01E01_SC03E_p02_child_01.mp3": {
+    en: "Can this paper go in there?", uk: "Цей папірець можна покласти туди?", tr: "Bu kâğıt oraya atılabilir mi?", ru: "Можно положить эту бумагу туда?", ar: "هل يمكن وضع هذه الورقة هناك؟", fa: "این کاغذ را می‌شود آن‌جا انداخت؟"
+  },
+  "S01E01_SC03E_p02_staff_01.mp3": {
+    en: "Yes. That's exactly where it belongs.", uk: "Так. Саме там його місце.", tr: "Evet. Tam olarak oraya ait.", ru: "Да. Именно там ему и место.", ar: "نعم. مكانها هناك تمامًا.", fa: "بله. جای آن دقیقاً همان‌جاست."
+  },
+  "S01E01_SC03E_p02_papier_01.mp3": {
+    en: "Thank you! Goodbye!", uk: "Дякую! До побачення!", tr: "Teşekkürler! Hoşça kalın!", ru: "Спасибо! До свидания!", ar: "شكرًا! إلى اللقاء!", fa: "ممنون! خداحافظ!"
+  },
+  "S01E01_SC03E_p02_child_02.mp3": {
+    en: "Bye! Good luck!", uk: "Бувай! Щасти тобі!", tr: "Hoşça kal! İyi şanslar!", ru: "Пока! Удачи!", ar: "وداعًا! حظًا سعيدًا!", fa: "خداحافظ! موفق باشی!"
+  },
+  "S01E01_SC03E_p03_sonata_01.mp3": {
+    en: "Oh! There it is again!", uk: "О! Ось воно знову!", tr: "Ah! İşte yine o his!", ru: "О! Вот оно снова!", ar: "أوه! ها هو الشعور من جديد!", fa: "آه! دوباره همان حس!"
+  },
+  "S01E01_SC03E_p04_child_01.mp3": {
+    en: "What is it?", uk: "Що саме?", tr: "Ne var?", ru: "Что именно?", ar: "ماذا؟", fa: "چی؟"
+  },
+  "S01E01_SC03E_p04_sonata_01.mp3": {
+    en: "My magic!", uk: "Моя магія!", tr: "Sihrim!", ru: "Моя магия!", ar: "سحري!", fa: "جادوی من!"
+  },
+  "S01E01_SC03E_p04_child_02.mp3": {
+    en: "Is it back?", uk: "Вона повернулася?", tr: "Geri mi geldi?", ru: "Она вернулась?", ar: "هل عاد؟", fa: "برگشته؟"
+  },
+  "S01E01_SC03E_p04_sonata_02.mp3": {
+    en: "A tiny little bit!", uk: "Зовсім трошки!", tr: "Ufacık bir miktar!", ru: "Совсем чуть-чуть!", ar: "قليلًا جدًا!", fa: "یک ذره کوچک!"
+  },
+  "S01E01_SC03E_p04_sonata_03.mp3": {
+    en: "Maybe it was like this earlier, too.", uk: "Можливо, так було й раніше.", tr: "Belki az önce de böyleydi.", ru: "Может быть, так было и раньше.", ar: "ربما كان الأمر هكذا قبل قليل أيضًا.", fa: "شاید چند وقت پیش هم همین‌طور بود."
+  },
+  "S01E01_SC03E_p04_child_03.mp3": {
+    en: "When?", uk: "Коли?", tr: "Ne zaman?", ru: "Когда?", ar: "متى؟", fa: "کی؟"
+  },
+  "S01E01_SC03E_p04_sonata_04.mp3": {
+    en: "When you helped me.", uk: "Коли ти мені допоміг.", tr: "Bana yardım ettiğinde.", ru: "Когда ты мне помог.", ar: "عندما ساعدتني.", fa: "وقتی به من کمک کردی."
+  },
+  "S01E01_SC03E_p05_child_01.mp3": {
+    en: "When you were in the net?", uk: "Коли ти була в сітці?", tr: "Ağın içindeyken mi?", ru: "Когда ты была в сетке?", ar: "عندما كنتِ في الشبكة؟", fa: "وقتی توی تور بودی؟"
+  },
+  "S01E01_SC03E_p05_sonata_01.mp3": {
+    en: "Yes. I felt warm for a moment. Maybe that was magic, too.", uk: "Так. Мені на мить стало тепло. Можливо, це теж була магія.", tr: "Evet. Bir an için içim ısındı. Belki o da sihirdi.", ru: "Да. На мгновение мне стало тепло. Возможно, это тоже была магия.", ar: "نعم. شعرتُ بالدفء للحظة قصيرة. ربما كان ذلك سحرًا أيضًا.", fa: "آره. یک لحظه کوتاه گرمم شد. شاید آن هم جادو بود."
+  },
+  "S01E01_SC03E_p06_child_01.mp3": {
+    en: "I just saw a new line!", uk: "Я щойно побачив нову лінію!", tr: "Az önce yeni bir çizgi gördüm!", ru: "Я только что увидел новую линию!", ar: "لقد رأيتُ للتو خطًا جديدًا!", fa: "همین الان یک خط تازه دیدم!"
+  },
+  "S01E01_SC03E_p06_sonata_01.mp3": {
+    en: "Where?", uk: "Де?", tr: "Nerede?", ru: "Где?", ar: "أين؟", fa: "کجا؟"
+  },
+  "S01E01_SC03E_p06_child_02.mp3": {
+    en: "Between the paper and the bin!", uk: "Між папірцем і контейнером!", tr: "Kâğıtla kutunun arasında!", ru: "Между бумагой и контейнером!", ar: "بين الورقة والحاوية!", fa: "بین کاغذ و سطل!"
+  },
+  "S01E01_SC03E_p07_sonata_01.mp3": {
+    en: "I can't see the line. But I can feel the magic.", uk: "Я не бачу цієї лінії. Але я відчуваю магію.", tr: "Çizgiyi göremiyorum. Ama sihri hissediyorum.", ru: "Я не вижу эту линию. Но я чувствую магию.", ar: "لا أستطيع رؤية الخط. لكنني أشعر بالسحر.", fa: "من آن خط را نمی‌بینم. ولی جادو را حس می‌کنم."
+  },
+  "S01E01_SC03E_p07_child_01.mp3": {
+    en: "I can see the lines. But I can't feel your magic.", uk: "Я бачу лінії. Але не відчуваю твоєї магії.", tr: "Ben çizgileri görebiliyorum. Ama senin sihrini hissedemiyorum.", ru: "Я вижу линии. Но не чувствую твою магию.", ar: "أستطيع رؤية الخطوط. لكنني لا أشعر بسحرك.", fa: "من خط‌ها را می‌بینم. ولی جادوی تو را حس نمی‌کنم."
+  },
+  "S01E01_SC03E_p07_sonata_02.mp3": {
+    en: "You can do something I can't!", uk: "Ти вмієш те, чого не вмію я!", tr: "Sen benim yapamadığım bir şeyi yapabiliyorsun!", ru: "Ты умеешь то, чего не умею я!", ar: "أنت تستطيع فعل شيء لا أستطيعه!", fa: "تو کاری می‌توانی که من نمی‌توانم!"
+  },
+  "S01E01_SC03E_p07_child_02.mp3": {
+    en: "And you can do something I can't!", uk: "А ти вмієш те, чого не вмію я!", tr: "Sen de benim yapamadığım bir şeyi yapabiliyorsun!", ru: "А ты умеешь то, чего не умею я!", ar: "وأنتِ أيضًا تستطيعين فعل شيء لا أستطيعه!", fa: "تو هم کاری می‌توانی که من نمی‌توانم!"
+  },
+  "S01E01_SC03E_p08_child_01.mp3": {
+    en: "Can you find Marzipan now?", uk: "Ти вже можеш знайти Marzipan?", tr: "Marzipan'ı şimdi bulabilir misin?", ru: "Ты теперь можешь найти Marzipan?", ar: "هل تستطيعين الآن إيجاد Marzipan؟", fa: "حالا می‌توانی Marzipan را پیدا کنی؟"
+  },
+  "S01E01_SC03E_p08_sonata_01.mp3": {
+    en: "Not yet. But my magic is a little stronger!", uk: "Ще ні. Але моя магія трохи сильніша!", tr: "Henüz değil. Ama sihrim biraz daha güçlü!", ru: "Ещё нет. Но моя магия стала чуть сильнее!", ar: "ليس بعد. لكن سحري صار أقوى قليلًا!", fa: "هنوز نه. ولی جادویم کمی قوی‌تر شده!"
+  },
+  "S01E01_SC03E_p09_juice_01.mp3": {
+    en: "Um … hello?", uk: "Е-е… привіт?", tr: "Şey… merhaba?", ru: "Э-э… привет?", ar: "أمم… مرحبًا؟", fa: "اِمم… سلام؟"
+  },
+  "S01E01_SC03E_p09_banana_01.mp3": {
+    en: "We're still here, too!", uk: "Ми теж іще тут!", tr: "Biz de hâlâ buradayız!", ru: "Мы тоже ещё здесь!", ar: "نحن ما زلنا هنا أيضًا!", fa: "ما هم هنوز این‌جا هستیم!"
+  },
+  "S01E01_SC03E_p09_child_01.mp3": {
+    en: "Oh! Sorry! We didn't forget you!", uk: "О! Вибачте! Ми про вас не забули!", tr: "Ah! Özür dilerim! Sizi unutmadık!", ru: "О! Извините! Мы вас не забыли!", ar: "أوه! آسف! لم ننسكم!", fa: "آه! ببخشید! ما شما را فراموش نکرده بودیم!"
+  },
+  "S01E01_SC03E_p09_child_02.mp3": {
+    en: "Do you have a wish, too?", uk: "У вас теж є бажання?", tr: "Sizin de bir dileğiniz var mı?", ru: "У вас тоже есть желание?", ar: "هل لديكم أنتم أيضًا أمنية؟", fa: "شما هم آرزویی دارید؟"
+  },
+  "S01E01_SC03E_p09_juice_02.mp3": {
+    en: "Of course! I want to become something new, too!", uk: "Звісно! Я теж хочу стати чимось новим!", tr: "Elbette! Ben de yeni bir şey olmak istiyorum!", ru: "Конечно! Я тоже хочу стать чем-то новым!", ar: "طبعًا! أريد أنا أيضًا أن أصبح شيئًا جديدًا!", fa: "البته! من هم می‌خواهم چیز تازه‌ای بشوم!"
+  },
+  "S01E01_SC03E_p09_banana_02.mp3": {
+    en: "Maybe one day I can help plants grow!", uk: "Може, колись я зможу допомагати рослинам рости!", tr: "Belki bir gün bitkilerin büyümesine yardım edebilirim!", ru: "Может быть, когда-нибудь я смогу помогать растениям расти!", ar: "ربما أستطيع يومًا ما مساعدة النباتات على النمو!", fa: "شاید یک روز بتوانم به رشد گیاهان کمک کنم!"
+  },
+  "S01E01_SC03E_p09_child_03.mp3": {
+    en: "Then first we'll find a place for you.", uk: "Тоді спершу знайдемо місце для вас.", tr: "O zaman önce size uygun bir yer bulalım.", ru: "Тогда сначала найдём место для вас.", ar: "إذن سنجد أولًا مكانًا مناسبًا لكم.", fa: "پس اول برای شما جای مناسبی پیدا می‌کنیم."
+  },
+  "S01E01_SC03E_p10_child_01.mp3": {
+    en: "And then we'll look for Marzipan together!", uk: "А потім разом пошукаємо Marzipan!", tr: "Sonra Marzipan'ı birlikte arayacağız!", ru: "А потом мы вместе поищем Marzipan!", ar: "ثم نبحث معًا عن Marzipan!", fa: "بعد با هم دنبال Marzipan می‌گردیم!"
+  },
+  "S01E01_SC03E_p10_sonata_01.mp3": {
+    en: "Together?", uk: "Разом?", tr: "Birlikte mi?", ru: "Вместе?", ar: "معًا؟", fa: "با هم؟"
+  },
+  "S01E01_SC03E_p11_child_01.mp3": {
+    en: "Yes! Together!", uk: "Так! Разом!", tr: "Evet! Birlikte!", ru: "Да! Вместе!", ar: "نعم! معًا!", fa: "آره! با هم!"
+  },
+  "S01E01_SC03E_p11_sonata_01.mp3": {
+    en: "Thank you, Lin Ming.", uk: "Дякую, Лінь Мін.", tr: "Teşekkürler, Lin Ming.", ru: "Спасибо, Линь Мин.", ar: "شكرًا لك يا Lin Ming.", fa: "ممنون، Lin Ming."
   }
 };

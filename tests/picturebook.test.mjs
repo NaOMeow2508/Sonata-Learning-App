@@ -119,6 +119,7 @@ import {pages as pages3,layouts as layouts3,keywords as keywords3} from '../src/
 import {pages as pages4,layouts as layouts4,keywords as keywords4} from '../src/data/picturebook/s01e01-sc03b.ts';
 import {pages as pages5,layouts as layouts5,keywords as keywords5} from '../src/data/picturebook/s01e01-sc03c.ts';
 import {pages as pages6,layouts as layouts6,keywords as keywords6} from '../src/data/picturebook/s01e01-sc03d.ts';
+import {pages as pages7,layouts as layouts7,keywords as keywords7} from '../src/data/picturebook/s01e01-sc03e.ts';
 const hubArt=new URL('../../project-hub/03_Visual_Assets/绘本插图/S01E01/SC02/',import.meta.url);
 const hubVoice=new URL('../../project-hub/02_Episodes/E01_Waste_Sorting/Voice/C02/',import.meta.url);
 test('SC02：9 页插图存在、16:9，并与 Hub 原图逐字节相同',()=>{
@@ -141,11 +142,11 @@ test('SC02：热点、气泡与页面一致并在画面内；重点词都出现�
  const text=pages2.flatMap(p=>p.lines.map(l=>l.de)).join(' ');
  for(const word of keywords2)assert.ok(new RegExp('\\b'+word+'\\b').test(text),word);
 });
-test('一集一个完整故事：SC02 接在 SC01 之后（第 10–18 页）、SC03A（第 19–26 页）、SC03B（第 27–35 页）、SC03C（第 36–38 页）、SC03D（第 39–47 页）依次接在后面，页码连续且热点与页面一一对应',()=>{
+test('一集一个完整故事：SC02 接在 SC01 之后（第 10–18 页）、SC03A（第 19–26 页）、SC03B（第 27–35 页）、SC03C（第 36–38 页）、SC03D（第 39–47 页）、SC03E（第 48–58 页）依次接在后面，页码连续且热点与页面一一对应',()=>{
  assert.equal(scenes.length,1);
  const [episode]=scenes;assert.equal(episode.route,'picturebook/s01e01');
- assert.equal(episode.pages.length,47);assert.equal(episode.layouts.length,47);
- assert.deepEqual(episode.pages.map(page=>page.id),Array.from({length:47},(_,index)=>index+1));
+ assert.equal(episode.pages.length,58);assert.equal(episode.layouts.length,58);
+ assert.deepEqual(episode.pages.map(page=>page.id),Array.from({length:58},(_,index)=>index+1));
  assert.deepEqual(episode.pages.slice(0,9).map(page=>page.image),pages.map(page=>page.image)); // SC01 pages keep their position
  assert.deepEqual(episode.pages.slice(9,18).map(page=>page.image),pages2.map(page=>page.image));
  assert.deepEqual(episode.pages.slice(9,18).map(page=>page.lines),pages2.map(page=>page.lines));
@@ -158,10 +159,13 @@ test('一集一个完整故事：SC02 接在 SC01 之后（第 10–18 页）、
  assert.deepEqual(episode.pages.slice(35,38).map(page=>page.image),pages5.map(page=>page.image));
  assert.deepEqual(episode.pages.slice(35,38).map(page=>page.lines),pages5.map(page=>page.lines));
  assert.deepEqual(episode.layouts.slice(35,38),layouts5);
- assert.deepEqual(episode.pages.slice(38).map(page=>page.image),pages6.map(page=>page.image));
- assert.deepEqual(episode.pages.slice(38).map(page=>page.lines),pages6.map(page=>page.lines));
- assert.deepEqual(episode.layouts.slice(38),layouts6);
- for(const word of [...keywords2,...keywords3,...keywords4,...keywords5,...keywords6])assert.ok(episode.keywords.includes(word),word);
+ assert.deepEqual(episode.pages.slice(38,47).map(page=>page.image),pages6.map(page=>page.image));
+ assert.deepEqual(episode.pages.slice(38,47).map(page=>page.lines),pages6.map(page=>page.lines));
+ assert.deepEqual(episode.layouts.slice(38,47),layouts6);
+ assert.deepEqual(episode.pages.slice(47).map(page=>page.image),pages7.map(page=>page.image));
+ assert.deepEqual(episode.pages.slice(47).map(page=>page.lines),pages7.map(page=>page.lines));
+ assert.deepEqual(episode.layouts.slice(47),layouts7);
+ for(const word of [...keywords2,...keywords3,...keywords4,...keywords5,...keywords6,...keywords7])assert.ok(episode.keywords.includes(word),word);
  episode.pages.forEach((page,index)=>assert.deepEqual(Object.keys(episode.layouts[index].hotspots).sort(),[...page.hotspots].sort(),`page ${index+1}`));
 });
 test('旧版 SC02 单独保存的页码迁移为整集第 10–18 页，且只迁移一次',()=>{
@@ -357,5 +361,47 @@ test('SC03D：26 段配音映射完整，与 Hub Voice/C03D 逐字节相同，�
   assert.ok(actual.length>10000);
   assert.ok(actual.equals(readFileSync(new URL(hubName[filename]??filename,hubVoice6))));
   assert.equal(recordingUrl(line.audioId),'/picturebook/s01e01-sc03d/audio/'+relative);
+ }
+});
+// ---- SC03E ----
+const hubArt7=new URL('../../project-hub/03_Visual_Assets/绘本插图/S01E01/SC03E/',import.meta.url);
+const hubVoice7=new URL('../../project-hub/02_Episodes/E01_Waste_Sorting/Voice/C03E/',import.meta.url);
+test('SC03E：11 页插图存在、16:9，并与 Hub 原图逐字节相同',()=>{
+ assert.equal(pages7.length,11);
+ pages7.forEach((page,index)=>{const path=new URL('../public'+page.image,import.meta.url);assert.ok(existsSync(path));const png=readFileSync(path);
+  assert.equal(png.readUInt32BE(16)*9,png.readUInt32BE(20)*16,`page ${index+1}`);
+  assert.ok(png.equals(readFileSync(new URL(`${index+1}.png`,hubArt7))));});
+});
+test('SC03E：37 句中德对白逐字等于 v2.2 剧本 SC03E 且顺序一致',()=>{
+ const expected=sceneLines('SC03E');
+ const actual=pages7.flatMap(page=>page.lines.map(({speaker,de,zh})=>({speaker,de,zh})));
+ assert.equal(expected.length,37);assert.deepEqual(actual,expected);
+});
+test('SC03E：热点、气泡与页面一致并在画面内；重点词都出现在对白中',()=>{
+ assert.equal(layouts7.length,11);
+ pages7.forEach((page,index)=>{
+  const layout=layouts7[index];
+  assert.deepEqual(Object.keys(layout.hotspots).sort(),[...page.hotspots].sort());
+  for(const r of Object.values(layout.hotspots)){assert.ok(r.left>=0&&r.top>=0&&r.width>0&&r.height>0&&r.left+r.width<=100&&r.top+r.height<=100);}
+  for(const line of page.lines){assert.ok(layout.bubbles[line.speaker]);assert.ok(layout.hotspots[line.hotspotId]);}
+ });
+ const text=pages7.flatMap(p=>p.lines.map(l=>l.de)).join(' ');
+ for(const word of keywords7)assert.ok(new RegExp('\\b'+word+'\\b').test(text),word);
+});
+test('SC03E：37 段配音映射完整，与 Hub Voice/C03E 逐字节相同，录音号 = 页号，播放 URL 指向 sc03e 目录',()=>{
+ const lines=pages7.flatMap(page=>page.lines);assert.equal(lines.length,37);
+ const seen=new Set();
+ // App file names are ASCII: the Hub's 工作人员 recording is staff and 香蕉皮 is banana
+ const hubName=filename=>filename.replace('staff','工作人员').replace('banana','香蕉皮');
+ const who={SONATA:'sonata','孩子':'linming','纸张':'papier','工作人员':'staff','果汁盒':'packung','香蕉皮':'banana'};
+ for(const line of lines){
+  const relative=recordingSources[line.audioId];assert.ok(relative,line.audioId);
+  const filename=relative.split('/').pop();assert.ok(!seen.has(filename));seen.add(filename);
+  assert.ok(filename.includes(who[line.speaker]),filename);
+  assert.equal(Number(filename.match(/^\d+/)[0]),Number(line.audioId.match(/_p(\d+)_/)[1]),filename);
+  const actual=readFileSync(new URL('../public/picturebook/s01e01-sc03e/audio/'+relative,import.meta.url));
+  assert.ok(actual.length>10000);
+  assert.ok(actual.equals(readFileSync(new URL(hubName(filename),hubVoice7))));
+  assert.equal(recordingUrl(line.audioId),'/picturebook/s01e01-sc03e/audio/'+relative);
  }
 });
