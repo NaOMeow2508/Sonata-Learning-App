@@ -5,6 +5,7 @@ import * as sc02 from './s01e01-sc02.ts';
 import * as sc03a from './s01e01-sc03a.ts';
 import * as sc03b from './s01e01-sc03b.ts';
 import * as sc03c from './s01e01-sc03c.ts';
+import * as sc03d from './s01e01-sc03d.ts';
 import {sceneLayouts} from './sceneLayouts.ts';
 import type {Region,BubbleAnchor} from './sceneLayouts.ts';
 
@@ -25,6 +26,7 @@ const parts: Part[] = [
   {pages:sc03a.pages,layouts:sc03a.layouts,keywords:sc03a.keywords},
   {pages:sc03b.pages,layouts:sc03b.layouts,keywords:sc03b.keywords},
   {pages:sc03c.pages,layouts:sc03c.layouts,keywords:sc03c.keywords},
+  {pages:sc03d.pages,layouts:sc03d.layouts,keywords:sc03d.keywords},
 ];
 const episode = (id:string,route:string) => ({
   route,

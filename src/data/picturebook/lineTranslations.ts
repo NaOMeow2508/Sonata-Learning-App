@@ -358,5 +358,84 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   },
   "S01E01_SC03C_p03_banana_02.mp3": {
     en: "Right!", uk: "Правильно!", tr: "Doğru!", ru: "Верно!", ar: "صحيح!", fa: "درست!"
+  },
+  // SC03D (AI drafts, pending human language review)
+  "S01E01_SC03D_p01_child_01.mp3": {
+    en: "Sonata?", uk: "Sonata?", tr: "Sonata?", ru: "Sonata?", ar: "سوناتا؟", fa: "سوناتا؟"
+  },
+  "S01E01_SC03D_p01_sonata_01.mp3": {
+    en: "Yes?", uk: "Так?", tr: "Evet?", ru: "Да?", ar: "نعم؟", fa: "بله؟"
+  },
+  "S01E01_SC03D_p01_child_02.mp3": {
+    en: "Why is your magic so weak?", uk: "Чому твоя магія така слабка?", tr: "Sihrin neden bu kadar zayıf?", ru: "Почему твоя магия такая слабая?", ar: "لماذا سحركِ ضعيف إلى هذا الحد؟", fa: "چرا جادوی تو این‌قدر ضعیف است؟"
+  },
+  "S01E01_SC03D_p01_sonata_02.mp3": {
+    en: "When I first came here, I still had a lot of magic.", uk: "Коли я щойно прийшла сюди, у мене було ще багато магії.", tr: "Buraya ilk geldiğimde hâlâ çok sihrim vardı.", ru: "Когда я только пришла сюда, у меня было ещё много магии.", ar: "عندما جئتُ إلى هنا لأول مرة، كان لديّ الكثير من السحر.", fa: "وقتی تازه به اینجا آمدم، هنوز جادوی زیادی داشتم."
+  },
+  "S01E01_SC03D_p01_sonata_03.mp3": {
+    en: "But now it's different. Since I've been here, I have less and less magic.", uk: "Але тепер усе інакше. Відколи я тут, магії в мене дедалі менше.", tr: "Ama şimdi durum farklı. Buraya geldiğimden beri sihrim gittikçe azalıyor.", ru: "Но теперь всё иначе. С тех пор как я здесь, магии у меня всё меньше.", ar: "لكن الأمر الآن مختلف. منذ أن جئتُ إلى هنا، صار سحري يقلّ أكثر فأكثر.", fa: "ولی حالا فرق کرده. از وقتی اینجا هستم، جادویم کمتر و کمتر می‌شود."
+  },
+  "S01E01_SC03D_p01_child_03.mp3": {
+    en: "Here? Among humans?", uk: "Тут? Серед людей?", tr: "Burada mı? İnsanların arasında mı?", ru: "Здесь? Среди людей?", ar: "هنا؟ بين البشر؟", fa: "اینجا؟ بین آدم‌ها؟"
+  },
+  "S01E01_SC03D_p02_sonata_01.mp3": {
+    en: "There are so many things here. Many are used only briefly.", uk: "Тут так багато речей. Багато з них використовують лише недовго.", tr: "Burada çok fazla eşya var. Birçoğu sadece kısa süre kullanılıyor.", ru: "Здесь так много вещей. Многие из них используют совсем недолго.", ar: "هنا أشياء كثيرة جدًا. كثير منها يُستخدم لوقت قصير فقط.", fa: "اینجا چیزهای خیلی زیادی هست. خیلی‌هایشان فقط مدت کوتاهی استفاده می‌شوند."
+  },
+  "S01E01_SC03D_p02_sonata_02.mp3": {
+    en: "Many things are thrown away quickly. Then they just lie there.", uk: "Багато речей дуже швидко викидають. А потім вони просто лежать.", tr: "Birçok şey çabucak atılıyor. Sonra öylece yatıp duruyor.", ru: "Многие вещи очень быстро выбрасывают. А потом они просто лежат.", ar: "كثير من الأشياء تُرمى بسرعة. ثم تبقى مُلقاة هكذا.", fa: "خیلی از چیزها زود دور انداخته می‌شوند. بعد همین‌طور می‌افتند آن‌جا."
+  },
+  "S01E01_SC03D_p03_sonata_01.mp3": {
+    en: "In places like that, I often feel only a little magic.", uk: "У таких місцях я часто відчуваю лише трохи магії.", tr: "Böyle yerlerde çoğu zaman çok az sihir hissediyorum.", ru: "В таких местах я часто чувствую лишь совсем немного магии.", ar: "في أماكن كهذه، غالبًا لا أشعر إلا بقليل من السحر.", fa: "در چنین جاهایی اغلب فقط کمی جادو حس می‌کنم."
+  },
+  "S01E01_SC03D_p04_child_01.mp3": {
+    en: "But why?", uk: "Але чому?", tr: "Ama neden?", ru: "Но почему?", ar: "لكن لماذا؟", fa: "ولی چرا؟"
+  },
+  "S01E01_SC03D_p04_sonata_01.mp3": {
+    en: "I don't know exactly yet. But I've discovered something!", uk: "Я ще не зовсім розумію. Але я дещо помітила!", tr: "Henüz tam olarak bilmiyorum. Ama bir şey keşfettim!", ru: "Я пока не совсем понимаю. Но я кое-что заметила!", ar: "لا أعرف بالضبط بعد. لكنني اكتشفتُ شيئًا!", fa: "هنوز دقیق نمی‌دانم. ولی چیزی کشف کرده‌ام!"
+  },
+  "S01E01_SC03D_p04_sonata_02.mp3": {
+    en: "Sometimes I suddenly feel magic again.", uk: "Іноді я раптом знову відчуваю магію.", tr: "Bazen birdenbire yeniden sihir hissediyorum.", ru: "Иногда я вдруг снова чувствую магию.", ar: "أحيانًا أشعر فجأة بالسحر من جديد.", fa: "گاهی ناگهان دوباره جادو را حس می‌کنم."
+  },
+  "S01E01_SC03D_p04_child_02.mp3": {
+    en: "When?", uk: "Коли?", tr: "Ne zaman?", ru: "Когда?", ar: "متى؟", fa: "کی؟"
+  },
+  "S01E01_SC03D_p05_sonata_01.mp3": {
+    en: "When someone repairs something. Or when someone gives away an old book.", uk: "Коли хтось щось ремонтує. Або коли хтось дарує стару книжку.", tr: "Biri bir şeyi tamir ettiğinde. Ya da biri eski bir kitabı hediye ettiğinde.", ru: "Когда кто-то что-то чинит. Или когда кто-то дарит старую книгу.", ar: "عندما يصلح أحدٌ شيئًا ما. أو عندما يُهدي أحدٌ كتابًا قديمًا.", fa: "وقتی کسی چیزی را تعمیر می‌کند. یا وقتی کسی کتاب کهنه‌ای را هدیه می‌دهد."
+  },
+  "S01E01_SC03D_p05_sonata_02.mp3": {
+    en: "When something old finds a new place.", uk: "Коли щось старе знаходить нове місце.", tr: "Eski bir şey yeni bir yer bulduğunda.", ru: "Когда что-то старое находит новое место.", ar: "عندما يجد شيءٌ قديم مكانًا جديدًا.", fa: "وقتی چیزی قدیمی جای تازه‌ای پیدا می‌کند."
+  },
+  "S01E01_SC03D_p06_child_01.mp3": {
+    en: "Then your magic comes back?", uk: "І тоді твоя магія повертається?", tr: "O zaman sihrin geri mi geliyor?", ru: "И тогда твоя магия возвращается?", ar: "وعندها يعود سحركِ؟", fa: "آن‌وقت جادوی تو برمی‌گردد؟"
+  },
+  "S01E01_SC03D_p06_sonata_01.mp3": {
+    en: "Yes. A tiny little bit.", uk: "Так. Зовсім трошки.", tr: "Evet. Ufacık bir miktar.", ru: "Да. Совсем чуть-чуть.", ar: "نعم. قليلًا جدًا.", fa: "آره. یک ذره کوچک."
+  },
+  "S01E01_SC03D_p07_child_01.mp3": {
+    en: "You want to be paper again, don't you?", uk: "Ти ж хочеш знову стати папером, правда?", tr: "Sen yeniden kâğıt olmak istiyorsun, değil mi?", ru: "Ты ведь хочешь снова стать бумагой, да?", ar: "أنتِ تريدين أن تعودي ورقًا، أليس كذلك؟", fa: "تو می‌خواهی دوباره کاغذ شوی، درست است؟"
+  },
+  "S01E01_SC03D_p07_papier_01.mp3": {
+    en: "Yes! Very much!", uk: "Так! Дуже хочу!", tr: "Evet! Çok isterim!", ru: "Да! Очень хочу!", ar: "نعم! أريد ذلك كثيرًا!", fa: "آره! خیلی دوست دارم!"
+  },
+  "S01E01_SC03D_p07_child_02.mp3": {
+    en: "What would you like to become?", uk: "А чим ти хочеш стати?", tr: "Peki ne olmak istersin?", ru: "А чем ты хочешь стать?", ar: "وماذا تريدين أن تصبحي؟", fa: "پس دوست داری چه بشوی؟"
+  },
+  "S01E01_SC03D_p08_papier_01.mp3": {
+    en: "Hm … Maybe a new notebook.", uk: "Гм… Може, новим зошитом.", tr: "Hım… Belki yeni bir defter.", ru: "Хм… Может быть, новой тетрадью.", ar: "همم… ربما دفترًا جديدًا.", fa: "هوم… شاید یک دفتر نو."
+  },
+  "S01E01_SC03D_p08_papier_02.mp3": {
+    en: "Or a book with lots of pictures!", uk: "Або книжкою з багатьма малюнками!", tr: "Ya da bol resimli bir kitap!", ru: "Или книгой с множеством картинок!", ar: "أو كتابًا فيه صور كثيرة!", fa: "یا کتابی با کلی تصویر!"
+  },
+  "S01E01_SC03D_p08_papier_03.mp3": {
+    en: "Or a paper pinwheel!", uk: "Або паперовою вертушкою!", tr: "Ya da kâğıttan bir rüzgâr gülü!", ru: "Или бумажной вертушкой!", ar: "أو دوّامة هواء ورقية!", fa: "یا یک چرخ‌بادی کاغذی!"
+  },
+  "S01E01_SC03D_p09_papier_01.mp3": {
+    en: "Maybe somewhere a new story is waiting for me!", uk: "Можливо, десь на мене чекає нова історія!", tr: "Belki bir yerde beni yeni bir hikâye bekliyordur!", ru: "Может быть, где-то меня ждёт новая история!", ar: "ربما تنتظرني قصة جديدة في مكان ما!", fa: "شاید یک جایی یک داستان تازه منتظر من است!"
+  },
+  "S01E01_SC03D_p09_child_01.mp3": {
+    en: "Then your story isn't over yet!", uk: "Тоді твоя історія ще не закінчилась!", tr: "O hâlde hikâyen henüz bitmedi!", ru: "Тогда твоя история ещё не закончилась!", ar: "إذن قصتكِ لم تنتهِ بعد!", fa: "پس داستان تو هنوز تمام نشده!"
+  },
+  "S01E01_SC03D_p09_sonata_01.mp3": {
+    en: "Not over yet …", uk: "Ще не закінчилась…", tr: "Henüz bitmedi…", ru: "Ещё не закончилась…", ar: "لم تنتهِ بعد…", fa: "هنوز تمام نشده…"
   }
 };
