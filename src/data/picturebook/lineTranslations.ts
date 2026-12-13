@@ -549,5 +549,81 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   },
   "S01E01_SC03E_p11_sonata_01.mp3": {
     en: "Thank you, Lin Ming.", uk: "Дякую, Лінь Мін.", tr: "Teşekkürler, Lin Ming.", ru: "Спасибо, Линь Мин.", ar: "شكرًا لك يا Lin Ming.", fa: "ممنون، Lin Ming."
+  },
+  // SC04 (AI drafts, pending human language review)
+  "S01E01_SC04_p01_child_01.mp3": {
+    en: "You have paper and plastic. So where do you belong?", uk: "У тебе є папір і пластик. То куди ж тобі належить?", tr: "Sende hem kâğıt hem plastik var. Peki sen nereye aitsin?", ru: "В тебе есть и бумага, и пластик. Так куда же тебе?", ar: "فيك ورق وبلاستيك. فإلى أين تنتمي إذن؟", fa: "هم کاغذ داری هم پلاستیک. پس تو به کجا تعلق داری؟"
+  },
+  "S01E01_SC04_p01_juice_01.mp3": {
+    en: "I don't know. But I don't want to keep lying here.", uk: "Не знаю. Але я не хочу тут лежати далі.", tr: "Bilmiyorum. Ama burada öylece yatmak istemiyorum.", ru: "Не знаю. Но я не хочу и дальше здесь лежать.", ar: "لا أعرف. لكنني لا أريد أن أبقى مُلقى هنا.", fa: "نمی‌دانم. ولی نمی‌خواهم همین‌طور این‌جا بمانم."
+  },
+  "S01E01_SC04_p02_child_01.mp3": {
+    en: "Excuse me! Where does the juice carton go?", uk: "Вибачте! Куди кладуть пакет з-під соку?", tr: "Affedersiniz! Meyve suyu kutusu nereye atılır?", ru: "Извините! Куда девать пакет из-под сока?", ar: "عفوًا! أين توضع علبة العصير؟", fa: "ببخشید! پاکت آب‌میوه کجا می‌رود؟"
+  },
+  "S01E01_SC04_p02_staff_01.mp3": {
+    en: "In the recyclables bin. The carton is made of several materials.", uk: "У контейнер для вторсировини. Пакет складається з кількох матеріалів.", tr: "Geri dönüşüm kutusuna. Karton birkaç malzemeden oluşuyor.", ru: "В контейнер для перерабатываемых материалов. Пакет состоит из нескольких материалов.", ar: "في حاوية المواد القابلة لإعادة التدوير. العلبة مصنوعة من عدة مواد.", fa: "توی سطل مواد بازیافتی. این پاکت از چند ماده ساخته شده."
+  },
+  "S01E01_SC04_p02_child_02.mp3": {
+    en: "So not in the paper bin?", uk: "Тобто не в контейнер для паперу?", tr: "Yani kâğıt kutusuna değil mi?", ru: "То есть не в контейнер для бумаги?", ar: "إذن ليس في حاوية الورق؟", fa: "یعنی توی سطل کاغذ نه؟"
+  },
+  "S01E01_SC04_p02_staff_02.mp3": {
+    en: "Exactly. Milk cartons go in the recyclables bin, too.", uk: "Саме так. Пакети з-під молока теж кладуть у контейнер для вторсировини.", tr: "Aynen. Süt kutuları da geri dönüşüm kutusuna atılır.", ru: "Верно. Пакеты из-под молока тоже кладут в контейнер для перерабатываемых материалов.", ar: "بالضبط. علب الحليب أيضًا توضع في حاوية المواد القابلة لإعادة التدوير.", fa: "درسته. پاکت شیر هم توی سطل مواد بازیافتی می‌رود."
+  },
+  "S01E01_SC04_p02_child_03.mp3": {
+    en: "And the plastic bag and the yogurt cup?", uk: "А пластиковий пакет і стаканчик від йогурту?", tr: "Peki plastik poşet ve yoğurt kabı?", ru: "А пластиковый пакет и стаканчик из-под йогурта?", ar: "وماذا عن كيس البلاستيك وكوب الزبادي؟", fa: "پس کیسه پلاستیکی و لیوان ماست چه؟"
+  },
+  "S01E01_SC04_p02_staff_03.mp3": {
+    en: "Those too.", uk: "Їх теж.", tr: "Onlar da.", ru: "Их тоже.", ar: "هذه أيضًا.", fa: "آن‌ها هم."
+  },
+  "S01E01_SC04_p02_juice_01.mp3": {
+    en: "Maybe something new can be made from me again!", uk: "Може, з мене ще зроблять щось нове!", tr: "Belki benden yeniden yeni bir şey yapılabilir!", ru: "Может быть, из меня снова сделают что-нибудь новое!", ar: "ربما يمكن صنع شيء جديد مني من جديد!", fa: "شاید دوباره بشود از من چیز تازه‌ای ساخت!"
+  },
+  "S01E01_SC04_p02_child_04.mp3": {
+    en: "Bye! Good luck!", uk: "Бувай! Щасти тобі!", tr: "Hoşça kal! İyi şanslar!", ru: "Пока! Удачи!", ar: "وداعًا! حظًا سعيدًا!", fa: "خداحافظ! موفق باشی!"
+  },
+  "S01E01_SC04_p03_banana_01.mp3": {
+    en: "And me? I want to help the plants!", uk: "А я? Я хочу допомагати рослинам!", tr: "Peki ya ben? Ben bitkilere yardım etmek istiyorum!", ru: "А я? Я хочу помогать растениям!", ar: "وأنا؟ أريد مساعدة النباتات!", fa: "من چی؟ من می‌خواهم به گیاهان کمک کنم!"
+  },
+  "S01E01_SC04_p03_child_01.mp3": {
+    en: "You're yellow, but you're not packaging.", uk: "Ти жовта, але ти не упаковка.", tr: "Sarısın ama ambalaj değilsin.", ru: "Ты жёлтая, но ты не упаковка.", ar: "أنتِ صفراء، لكنكِ لستِ عبوة.", fa: "تو زردی، ولی بسته‌بندی نیستی."
+  },
+  "S01E01_SC04_p04_child_01.mp3": {
+    en: "Where does the banana peel go?", uk: "Куди викидати шкірку від банана?", tr: "Muz kabuğu nereye atılır?", ru: "Куда девать банановую кожуру?", ar: "أين توضع قشرة الموز؟", fa: "پوست موز کجا می‌رود؟"
+  },
+  "S01E01_SC04_p04_staff_01.mp3": {
+    en: "In the organic waste bin. Other fruit and vegetable scraps go in there, too.", uk: "У контейнер для біовідходів. Туди ж кладуть інші залишки фруктів і овочів.", tr: "Organik atık kutusuna. Diğer meyve ve sebze artıkları da oraya atılır.", ru: "В контейнер для органических отходов. Туда же кладут и другие остатки фруктов и овощей.", ar: "في حاوية النفايات العضوية. وتوضع هناك أيضًا بقايا الفواكه والخضروات الأخرى.", fa: "توی سطل زباله‌های آلی. بقیه‌ی پسماند میوه و سبزی هم همان‌جا می‌رود."
+  },
+  "S01E01_SC04_p05_child_01.mp3": {
+    en: "Apple scraps and orange peels too?", uk: "Залишки яблука й апельсинова шкірка теж?", tr: "Elma artıkları ve portakal kabukları da mı?", ru: "Остатки яблока и апельсиновая кожура тоже?", ar: "وبقايا التفاح وقشور البرتقال أيضًا؟", fa: "پسماند سیب و پوست پرتقال هم؟"
+  },
+  "S01E01_SC04_p05_staff_01.mp3": {
+    en: "Yes. Scraps like these can become compost, for example.", uk: "Так. З таких залишків можна, наприклад, зробити компост.", tr: "Evet. Böyle artıklardan örneğin kompost olabilir.", ru: "Да. Из таких остатков можно, например, сделать компост.", ar: "نعم. يمكن أن تتحول مثل هذه البقايا، مثلًا، إلى سماد عضوي.", fa: "بله. از چنین پسماندهایی مثلاً می‌شود کمپوست درست کرد."
+  },
+  "S01E01_SC04_p05_child_02.mp3": {
+    en: "And can plants grow better with it?", uk: "І з ним рослини ростуть краще?", tr: "Bununla bitkiler daha iyi büyüyebilir mi?", ru: "И с ним растения растут лучше?", ar: "وهل تنمو النباتات بشكل أفضل بها؟", fa: "و گیاه‌ها با آن بهتر رشد می‌کنند؟"
+  },
+  "S01E01_SC04_p05_staff_02.mp3": {
+    en: "Yes, compost can help the soil.", uk: "Так, компост може покращити ґрунт.", tr: "Evet, kompost toprağa yardımcı olabilir.", ru: "Да, компост может улучшить почву.", ar: "نعم، يمكن للسماد العضوي أن يحسّن التربة.", fa: "بله، کمپوست می‌تواند به خاک کمک کند."
+  },
+  "S01E01_SC04_p05_banana_01.mp3": {
+    en: "Oh! Then maybe I still have lots to do!", uk: "О! Тоді, може, мені ще є що робити!", tr: "Ah! O zaman belki yapacak çok işim var!", ru: "О! Тогда, может быть, у меня ещё много дел!", ar: "أوه! إذن ربما ما زال لديّ الكثير لأفعله!", fa: "آه! پس شاید هنوز کار زیادی دارم!"
+  },
+  "S01E01_SC04_p05_child_03.mp3": {
+    en: "Goodbye!", uk: "До побачення!", tr: "Hoşça kal!", ru: "До свидания!", ar: "إلى اللقاء!", fa: "خداحافظ!"
+  },
+  "S01E01_SC04_p05_child_04.mp3": {
+    en: "Thank you for your help!", uk: "Дякую за вашу допомогу!", tr: "Yardımınız için teşekkürler!", ru: "Спасибо за вашу помощь!", ar: "شكرًا على مساعدتك!", fa: "از کمک شما ممنونم!"
+  },
+  "S01E01_SC04_p05_staff_03.mp3": {
+    en: "You're welcome!", uk: "Будь ласка!", tr: "Rica ederim!", ru: "Пожалуйста!", ar: "على الرحب والسعة!", fa: "خواهش می‌کنم!"
+  },
+  "S01E01_SC04_p06_sonata_01.mp3": {
+    en: "Lin Ming! I feel magic again!", uk: "Лінь Мін! Я знову відчуваю магію!", tr: "Lin Ming! Yine sihri hissediyorum!", ru: "Линь Мин! Я снова чувствую магию!", ar: "لين مينغ! أشعر بالسحر من جديد!", fa: "لین مینگ! دوباره جادو را حس می‌کنم!"
+  },
+  "S01E01_SC04_p06_child_01.mp3": {
+    en: "Is it Marzipan's?", uk: "Це магія Marzipan?", tr: "Marzipan'ın mı?", ru: "Это магия Marzipan?", ar: "هل هو سحر Marzipan؟", fa: "جادوی Marzipan است؟"
+  },
+  "S01E01_SC04_p06_sonata_02.mp3": {
+    en: "Maybe! Come on, over there!", uk: "Можливо! Ходімо, он там!", tr: "Belki! Hadi, şuraya!", ru: "Возможно! Пойдём, вон там!", ar: "ربما! تعال، هناك!", fa: "شاید! بیا، اون‌جا!"
   }
 };
