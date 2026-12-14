@@ -625,5 +625,26 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   },
   "S01E01_SC04_p06_sonata_02.mp3": {
     en: "Maybe! Come on, over there!", uk: "Можливо! Ходімо, он там!", tr: "Belki! Hadi, şuraya!", ru: "Возможно! Пойдём, вон там!", ar: "ربما! تعال، هناك!", fa: "شاید! بیا، اون‌جا!"
+  },
+  "S01E01_SC05_p01_sonata_01.mp3": {
+    en: "I know that sign! That is Marzipan's magic.", uk: "Цей знак я знаю! Це магія Marzipan.", tr: "Bu işareti tanıyorum! Bu Marzipan'ın büyüsü.", ru: "Этот знак я знаю! Это магия Marzipan.", ar: "أعرف هذه العلامة! هذا سحر مارزيبان.", fa: "این نشان را می‌شناسم! این جادوی مارزیپان است."
+  },
+  "S01E01_SC05_p01_child_01.mp3": {
+    en: "So he really was here!", uk: "Отже, він справді був тут!", tr: "Demek gerçekten buradaymış!", ru: "Значит, он правда был здесь!", ar: "إذن كان هنا حقًا!", fa: "پس واقعاً اینجا بوده!"
+  },
+  "S01E01_SC05_p02_child_01.mp3": {
+    en: "Red, yellow, blue … Look, now there is green too!", uk: "Червоний, жовтий, синій … Дивись, тепер є ще й зелений!", tr: "Kırmızı, sarı, mavi … Bak, şimdi yeşil de var!", ru: "Красный, жёлтый, синий … Смотри, теперь есть и зелёный!", ar: "أحمر، أصفر، أزرق … انظر، الآن يوجد أخضر أيضًا!", fa: "قرمز، زرد، آبی … ببین، حالا سبز هم هست!"
+  },
+  "S01E01_SC05_p03_sonata_01.mp3": {
+    en: "That long line there! It is fast!", uk: "Ось та довга лінія! Вона швидка!", tr: "Şu uzun çizgi! Çok hızlı!", ru: "Вон та длинная линия! Она быстрая!", ar: "ذلك الخط الطويل هناك! إنه سريع!", fa: "آن خط بلند را ببین! خیلی تند است!"
+  },
+  "S01E01_SC05_p03_child_01.mp3": {
+    en: "And the short one is slower. Oh! Now it is stopping.", uk: "А коротка повільніша. Ой! Тепер вона зупинилася.", tr: "Kısa olan daha yavaş. Ah! Şimdi durdu.", ru: "А короткая медленнее. Ой! Теперь она остановилась.", ar: "والقصير أبطأ. آه! الآن توقف.", fa: "و آن کوتاه آهسته‌تر است. آه! حالا ایستاد."
+  },
+  "S01E01_SC05_p04_sonata_01.mp3": {
+    en: "Fast, slow, stop … Is this supposed to be a riddle?", uk: "Швидко, повільно, стоп … Це загадка?", tr: "Hızlı, yavaş, dur … Bu bir bilmece mi?", ru: "Быстро, медленно, стоп … Это загадка?", ar: "سريع، بطيء، توقف … هل هذا لغز؟", fa: "تند، آهسته، ایست … این یک معما است؟"
+  },
+  "S01E01_SC05_p05_child_01.mp3": {
+    en: "Maybe. This looks familiar to me. Let's ask someone!", uk: "Можливо. Це мені знайоме. Давай запитаємо когось!", tr: "Belki. Bu bana tanıdık geliyor. Birine soralım!", ru: "Может быть. Это мне знакомо. Давай спросим кого-нибудь!", ar: "ربما. هذا مألوف لي. لنسأل أحدًا!", fa: "شاید. این به نظرم آشناست. بیا از کسی بپرسیم!"
   }
 };
