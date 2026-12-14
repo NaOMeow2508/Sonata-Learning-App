@@ -84,7 +84,7 @@ test('每句对白在六种新增语言中都有译文，且键与绘本数据�
   const {lineTranslations}=await import('../src/data/picturebook/lineTranslations.ts');
   const added=['en','uk','tr','ru','ar','fa'];
   const ids=scenes.flatMap(scene=>scene.pages).flatMap(page=>page.lines.map(line=>line.audioId));
-  assert.equal(ids.length,186);assert.equal(new Set(ids).size,186);
+  assert.equal(ids.length,205);assert.equal(new Set(ids).size,205);
   for(const id of ids){
     for(const lang of added)assert.ok(lineTranslations[id]?.[lang]?.trim(),`${id} missing ${lang}`);
   }
@@ -108,7 +108,7 @@ test('第一集故事简介齐全；其他集不含简介，保留即将推出�
 
 test('绘本界面文字：键包括播放与提示所用的全部中文原句，并有六种新增语言',async()=>{
   const {picturebookText}=await import('../src/data/picturebook/interfaceText.ts');
-  for(const key of ['正在播放德语对白…','音频加载失败，请刷新后再点一次。','本机暂无可用的德语语音，请阅读字幕。','点击显示中文','孩子','工作人员','垃圾桶','落叶','SONATA','Sonata'])
+  for(const key of ['正在播放德语对白…','音频加载失败，请刷新后再点一次。','本机暂无可用的德语语音，请阅读字幕。','点击显示中文','孩子','工作人员','老人','陪护者','垃圾桶','调色盘','落叶','SONATA','Sonata'])
     assert.ok(picturebookText[key],`missing key ${key}`);
   for(const [key,value] of Object.entries(picturebookText)){
     for(const lang of ['en','uk','tr','ru','ar','fa'])assert.ok(value[lang]?.trim(),`${key} missing ${lang}`);

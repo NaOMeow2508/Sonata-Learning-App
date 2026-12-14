@@ -646,5 +646,62 @@ export const lineTranslations: Record<string, Partial<Record<Lang, string>>> = {
   },
   "S01E01_SC05_p05_child_01.mp3": {
     en: "Maybe. This looks familiar to me. Let's ask someone!", uk: "Можливо. Це мені знайоме. Давай запитаємо когось!", tr: "Belki. Bu bana tanıdık geliyor. Birine soralım!", ru: "Может быть. Это мне знакомо. Давай спросим кого-нибудь!", ar: "ربما. هذا مألوف لي. لنسأل أحدًا!", fa: "شاید. این به نظرم آشناست. بیا از کسی بپرسیم!"
+  },
+  "S01E01_SC06_p01_child_01.mp3": {
+    en: "Excuse me! Could you please help us?", uk: "Перепрошую! Чи не могли б ви нам допомогти?", tr: "Affedersiniz! Bize yardım edebilir misiniz?", ru: "Извините! Не могли бы вы нам помочь?", ar: "عفوًا! هل يمكنك مساعدتنا من فضلك؟", fa: "ببخشید! می‌توانید لطفاً به ما کمک کنید؟"
+  },
+  "S01E01_SC06_p01_oldman_01.mp3": {
+    en: "Sure. What's up?", uk: "Звісно. Що сталося?", tr: "Tabii. Ne oldu?", ru: "Конечно. Что случилось?", ar: "بالطبع. ماذا هناك؟", fa: "حتماً. چه شده؟"
+  },
+  "S01E01_SC06_p02_child_01.mp3": {
+    en: "There are lines over there. One is long and fast. It looks like many cars in a row.", uk: "Там є лінії. Одна довга й швидка. Вона схожа на багато вагонів один за одним.", tr: "Orada çizgiler var. Biri uzun ve hızlı. Arka arkaya bir sürü vagon gibi görünüyor.", ru: "Там линии. Одна длинная и быстрая. Она похожа на много вагонов подряд.", ar: "هناك خطوط. أحدها طويل وسريع. يبدو كعدة عربات متتالية.", fa: "آنجا چند خط هست. یکی بلند و تند است. شبیه چند واگن پشت سر هم است."
+  },
+  "S01E01_SC06_p02_child_02.mp3": {
+    en: "Another one runs on rails in the middle of the street.", uk: "Інша рухається рейками посеред вулиці.", tr: "Bir diğeri sokağın ortasında raylarda gidiyor.", ru: "Другая едет по рельсам посреди улицы.", ar: "وخط آخر يسير على قضبان في منتصف الشارع.", fa: "یکی دیگر روی ریل‌ها وسط خیابان می‌رود."
+  },
+  "S01E01_SC06_p03_oldman_01.mp3": {
+    en: "Lines? I can't see them. But I like guessing. A train and a tram?", uk: "Лінії? Я їх не бачу. Але я люблю відгадувати. Поїзд і трамвай?", tr: "Çizgiler mi? Onları göremiyorum. Ama tahmin etmeyi severim. Bir tren ve bir tramvay mı?", ru: "Линии? Я их не вижу. Но я люблю угадывать. Поезд и трамвай?", ar: "خطوط؟ لا أستطيع رؤيتها. لكنني أحب التخمين. قطار وترام؟", fa: "خط‌ها؟ من آن‌ها را نمی‌بینم. ولی دوست دارم حدس بزنم. قطار و تراموا؟"
+  },
+  "S01E01_SC06_p04_child_01.mp3": {
+    en: "Yes, that fits! The next one has no rails. It stops at a sign with an H.", uk: "Так, це підходить! Наступна їде без рейок. Вона зупиняється біля знака з літерою H.", tr: "Evet, uyuyor! Sıradaki raysız gidiyor. H harfli bir tabelanın yanında duruyor.", ru: "Да, подходит! Следующая едет без рельсов. Она останавливается у знака с буквой H.", ar: "نعم، هذا مناسب! الخط التالي يسير بلا قضبان. ويتوقف عند لافتة عليها حرف H.", fa: "بله، درست است! بعدی بدون ریل می‌رود. کنار تابلویی با حرف H می‌ایستد."
+  },
+  "S01E01_SC06_p05_child_01.mp3": {
+    en: "And the last one goes down. I can see a big U there.", uk: "А остання йде вниз. Там я бачу велику літеру U.", tr: "Sonuncusu aşağı gidiyor. Orada büyük bir U görüyorum.", ru: "А последняя идёт вниз. Там я вижу большую букву U.", ar: "والأخير ينزل إلى الأسفل. أرى هناك حرف U كبيرًا.", fa: "و آخری به پایین می‌رود. آنجا یک U بزرگ می‌بینم."
+  },
+  "S01E01_SC06_p06_oldman_01.mp3": {
+    en: "That sounds like a bus and the subway!", uk: "Схоже на автобус і метро!", tr: "Bu bir otobüs ve metroya benziyor!", ru: "Похоже на автобус и метро!", ar: "يبدو هذا كحافلة ومترو الأنفاق!", fa: "به نظر اتوبوس و مترو می‌آید!"
+  },
+  "S01E01_SC06_p06_carer_01.mp3": {
+    en: "He used to be an engineer. He likes riddles like this.", uk: "Раніше він був інженером. Він любить такі загадки.", tr: "Eskiden mühendisti. Bu tür bilmeceleri sever.", ru: "Раньше он был инженером. Он любит такие загадки.", ar: "كان مهندسًا في السابق. يحب مثل هذه الألغاز.", fa: "او قبلاً مهندس بود. این جور معماها را دوست دارد."
+  },
+  "S01E01_SC06_p07_child_01.mp3": {
+    en: "A train, a tram, a bus and the subway!", uk: "Поїзд, трамвай, автобус і метро!", tr: "Bir tren, bir tramvay, bir otobüs ve metro!", ru: "Поезд, трамвай, автобус и метро!", ar: "قطار وترام وحافلة ومترو الأنفاق!", fa: "قطار، تراموا، اتوبوس و مترو!"
+  },
+  "S01E01_SC06_p07_sonata_01.mp3": {
+    en: "There is the next clue!", uk: "Ось наступна підказка!", tr: "İşte bir sonraki ipucu!", ru: "Вот следующая подсказка!", ar: "هذا هو الدليل التالي!", fa: "اینجا سرنخ بعدی است!"
+  },
+  "S01E01_SC06_p08_child_01.mp3": {
+    en: "Where is the bus stop?", uk: "Де автобусна зупинка?", tr: "Otobüs durağı nerede?", ru: "Где автобусная остановка?", ar: "أين موقف الحافلة؟", fa: "ایستگاه اتوبوس کجاست؟"
+  },
+  "S01E01_SC06_p08_oldman_01.mp3": {
+    en: "Just ahead. Right there on the right.", uk: "Просто попереду. Одразу праворуч.", tr: "Hemen ileride. Hemen sağda.", ru: "Вон там впереди. Сразу направо.", ar: "هناك في الأمام. مباشرة إلى اليمين.", fa: "همان جلو. بلافاصله سمت راست."
+  },
+  "S01E01_SC06_p08_child_02.mp3": {
+    en: "Thank you for your help!", uk: "Дякую за допомогу!", tr: "Yardımınız için teşekkürler!", ru: "Спасибо за вашу помощь!", ar: "شكرًا على مساعدتك!", fa: "ممنون از کمک شما!"
+  },
+  "S01E01_SC06_p08_oldman_02.mp3": {
+    en: "You're welcome!", uk: "Будь ласка!", tr: "Rica ederim!", ru: "Пожалуйста!", ar: "على الرحب والسعة!", fa: "خواهش می‌کنم!"
+  },
+  "S01E01_SC06_p09_sonata_01.mp3": {
+    en: "Thank you, Lin Ming. Without you I wouldn't have understood this.", uk: "Дякую, Lin Ming. Без тебе я б цього не зрозуміла.", tr: "Teşekkürler, Lin Ming. Sensiz bunu anlayamazdım.", ru: "Спасибо, Lin Ming. Без тебя я бы этого не поняла.", ar: "شكرًا يا Lin Ming. بدونك لما فهمت هذا.", fa: "ممنون، Lin Ming. بدون تو این را نمی‌فهمیدم."
+  },
+  "S01E01_SC06_p09_child_01.mp3": {
+    en: "And without you I wouldn't have discovered the lines.", uk: "А без тебе я б не помітив ліній.", tr: "Sensiz ben de çizgileri fark etmezdim.", ru: "А без тебя я бы не заметил линий.", ar: "وبدونك لما اكتشفت الخطوط.", fa: "و بدون تو من این خط‌ها را کشف نمی‌کردم."
+  },
+  "S01E01_SC06_p10_sonata_01.mp3": {
+    en: "I'll keep searching!", uk: "Я шукатиму далі!", tr: "Aramaya devam ediyorum!", ru: "Я продолжу поиски!", ar: "سأواصل البحث!", fa: "من به جست‌وجو ادامه می‌دهم!"
+  },
+  "S01E01_SC06_p10_child_01.mp3": {
+    en: "Good luck, Sonata! See you soon!", uk: "Щасти, Sonata! До зустрічі!", tr: "Bol şans, Sonata! Yakında görüşürüz!", ru: "Удачи, Sonata! До скорой встречи!", ar: "حظًا موفقًا يا Sonata! إلى اللقاء قريبًا!", fa: "موفق باشی، Sonata! به زودی می‌بینمت!"
   }
 };

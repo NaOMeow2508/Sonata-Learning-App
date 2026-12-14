@@ -28,7 +28,7 @@ export const pages = [
   {id:5,image:img(5),narration:false,lines:[
     S('p05_sonata_01','Schau! Da leuchtet etwas! Das ist sein Zeichen. Er war hier!','快看！那里有东西在发光！那是他的记号。他来过这儿！'),
     K('p05_child_01','Kannst du ihn jetzt finden?','那你现在可以找到他了吗？'),
-  ],hotspots:['Sonata','孩子']},
+  ],hotspots:['Sonata','孩子','垃圾桶']},
   {id:6,image:img(6),narration:false,lines:[
     S('p06_sonata_01','Warte mal!','等一下！'),
   ],hotspots:['Sonata']},
@@ -54,7 +54,7 @@ export const layouts: Layout[] = [
   {hotspots:{Sonata:{left:54,top:41,width:26,height:54},孩子:{left:19,top:6,width:27,height:87}},bubbles:{SONATA:{left:60,top:3,targetX:66,targetY:55},孩子:{left:3,top:3,targetX:32,targetY:30}}},
   {hotspots:{Sonata:{left:58,top:35,width:34,height:63},孩子:{left:20,top:5,width:18,height:92}},bubbles:{SONATA:{left:40,top:3,targetX:74,targetY:50},孩子:{left:60,top:3,targetX:29,targetY:30}}},
   {hotspots:{Sonata:{left:48,top:15,width:48,height:60}},bubbles:{SONATA:{left:3,top:3,targetX:70,targetY:40}}},
-  {hotspots:{Sonata:{left:25,top:43,width:20,height:50},孩子:{left:15,top:0,width:27,height:60}},bubbles:{SONATA:{left:60,top:3,targetX:35,targetY:60},孩子:{left:60,top:20,targetX:28,targetY:30}}},
+  {hotspots:{Sonata:{left:25,top:43,width:20,height:50},孩子:{left:15,top:0,width:27,height:60},垃圾桶:{left:55,top:38,width:10,height:16}},bubbles:{SONATA:{left:60,top:3,targetX:35,targetY:60},孩子:{left:60,top:20,targetX:28,targetY:30}}},
   {hotspots:{Sonata:{left:26,top:29,width:41,height:64}},bubbles:{SONATA:{left:3,top:3,targetX:46,targetY:45}}},
   {hotspots:{Sonata:{left:9,top:28,width:41,height:66},孩子:{left:51,top:4,width:27,height:90}},bubbles:{SONATA:{left:3,top:3,targetX:30,targetY:50},孩子:{left:60,top:3,targetX:62,targetY:25}}},
   {hotspots:{Sonata:{left:46,top:49,width:24,height:42},孩子:{left:21,top:20,width:26,height:70},神秘声音:{left:63,top:23,width:19,height:55}},bubbles:{SONATA:{left:60,top:3,targetX:58,targetY:65},孩子:{left:3,top:3,targetX:33,targetY:35},神秘声音:{left:60,top:20,targetX:72,targetY:40}}},

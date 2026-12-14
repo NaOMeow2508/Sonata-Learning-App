@@ -8,7 +8,7 @@ import {lineSubtitle} from '../data/picturebook/lineText.ts';
 import {scenes,endHint} from '../data/picturebook/scenes';
 import {loadReadingState,saveReadingState,selectLocalVoice,noVoiceMessage} from '../services/picturebookState';
 import './Picturebook.css';
-import {dialogueOrder,availableLine} from '../services/picturebookInteraction';
+import {dialogueOrder,availableLine,interactiveHotspots} from '../services/picturebookInteraction';
 export default function Picturebook({t,lang}:PageProps){
   const ui=(text:string)=>t(picturebookText[text] ?? {zh:text,de:text});
   const [scene] = useState(()=>scenes.find(value=>location.hash==='#/'+value.route) ?? scenes[0]);
@@ -93,7 +93,7 @@ export default function Picturebook({t,lang}:PageProps){
   function hotspot(name:string){
 
     if(saved.subtitles==='parallel')setHidden(false);
-    const effect=pg===1&&name==='垃圾桶'?'magic.wav':pg===2&&name==='垃圾桶'?'meow.wav':null;
+    const effect=pg===1&&name==='垃圾桶'?'magic.wav':pg===2&&name==='垃圾桶'?'meow.wav':(pg===13&&name==='垃圾桶')||(pg===64&&name==='调色盘')?'magic.wav':null;
     if(effect){
       setPlaying(name);
       playRecording(effect,()=>{setPlaying(null);setHeardEffects(value=>value.includes(name)?value:[...value,name]);},()=>{setPlaying(null);setNotice('音效加载失败，请重新点击。');});
@@ -119,15 +119,11 @@ export default function Picturebook({t,lang}:PageProps){
       speechSynthesis.speak(utterance);
     });
   }
-  const requiredEffects=pg===1?['垃圾桶']:pg===2?['垃圾桶','落叶']:[];
+  const requiredEffects=pg===1?['垃圾桶']:pg===2?['垃圾桶','落叶']:pg===13?['垃圾桶']:pg===64?['调色盘']:[];
   const pageComplete=pageHeard.length===page.lines.length&&requiredEffects.every(name=>pageHeardEffects.includes(name))&&!playing;
   const order=guided(saved.page,page.lines.length);
   const nextLine=order.find(index=>!pageHeard.includes(index));
-  const interactiveNames=page.hotspots.filter(name=>{
-    if(!page.lines.length||page.narration)return true;
-    const role=name==='Sonata'?'SONATA':name;
-    return page.lines.some((line,index)=>line.speaker===role&&(index===nextLine||pageHeard.includes(index)));
-  });
+  const interactiveNames=interactiveHotspots(page,nextLine,pageHeard,requiredEffects);
   function isNext(name:string){return page.narration||!page.lines.length||page.lines[nextLine ?? -1]?.speaker===(name==='Sonata'?'SONATA':name);}
 
   function turn(next:number){if(!ready || next<0 || next>=pages.length)return;setSaved(value=>({...value,page:next}));}
@@ -145,12 +141,12 @@ export default function Picturebook({t,lang}:PageProps){
     <div className="pb-scene" dir="ltr">
     <div className="pb-art" onTouchStart={event=>{startX.current=event.touches[0].clientX;}} onTouchEnd={event=>{if(startX.current===null)return;const distance=event.changedTouches[0].clientX-startX.current;if(Math.abs(distance)>60)turn(saved.page+(distance<0?1:-1));startX.current=null;}}>
       <img src={page.image} alt={t(c(`Sonata 绘本第 ${saved.page+1} 页`,`Sonata-Bilderbuch, Seite ${saved.page+1}`,{en:`Sonata picturebook, page ${saved.page+1}`,uk:`Книжка Sonata, сторінка ${saved.page+1}`,tr:`Sonata resimli kitabı, sayfa ${saved.page+1}`,ru:`Книжка Sonata, страница ${saved.page+1}`,ar:`كتاب سوناتا المصوّر، الصفحة ${saved.page+1}`,fa:`کتاب تصویری سوناتا، صفحه ${saved.page+1}`}))}/>
-      {interactiveNames.map(name=>{const {left,top,width,height}=layout.hotspots[name];return <button key={name} className="pb-hotspot" aria-label={`${ui(name)} · ${ui(pg===2||pg===1&&name==='垃圾桶'?'播放音效':'重播对白')}`} style={{left:`${left}%`,top:`${top}%`,width:`${width}%`,height:`${height}%`}} onClick={()=>hotspot(name)}>{isNext(name)&&<span className="pb-sparkle" aria-hidden="true">✦<span>✧</span></span>}</button>;})}
+      {interactiveNames.map(name=>{const {left,top,width,height}=layout.hotspots[name];return <button key={name} className="pb-hotspot" aria-label={`${ui(name)} · ${ui(pg===2||requiredEffects.includes(name)?'播放音效':'重播对白')}`} style={{left:`${left}%`,top:`${top}%`,width:`${width}%`,height:`${height}%`}} onClick={()=>hotspot(name)}>{isNext(name)&&<span className="pb-sparkle" aria-hidden="true">✦<span>✧</span></span>}</button>;})}
       {interactiveNames.map(name=><button key={name} className={playing===name?'pb-mini-bubble pb-speaking':'pb-mini-bubble'} aria-label={ui(name)+' · '+ui('播放对白气泡')} onClick={()=>hotspot(name)} style={{left:Math.min(88,Math.max(12,layout.hotspots[name].left+layout.hotspots[name].width/2))+'%',top:Math.max(4,layout.hotspots[name].top-5)+'%'}}>...</button>)}
 
     </div>
     </div>
-    <div className="pb-hotspot-labels" dir="ltr">{interactiveNames.map(name=><button key={name} onClick={()=>hotspot(name)}>{ui(name)} · {ui(pg===2||pg===1&&name==='垃圾桶'?'听音效':'重播')}</button>)}</div>
+    <div className="pb-hotspot-labels" dir="ltr">{interactiveNames.map(name=><button key={name} onClick={()=>hotspot(name)}>{ui(name)} · {ui(pg===2||requiredEffects.includes(name)?'听音效':'重播')}</button>)}</div>
     {notice&&<p role="status">{ui(notice)}</p>}
     {saved.subtitles==='reveal'&&visible>0&&activeLine&&<button className="pb-reveal-subtitle" onClick={()=>setHidden(value=>!value)}>{t(hidden?c('显示该句字幕','Untertitel für diesen Satz anzeigen',{en:'Show subtitles for this sentence',uk:'Показати субтитри для цього речення',tr:'Bu cümlenin altyazısını göster',ru:'Показать субтитры для этой фразы',ar:'إظهار ترجمة هذه الجملة',fa:'نمایش زیرنویس این جمله'}):c('隐藏该句字幕','Untertitel für diesen Satz ausblenden',{en:'Hide subtitles for this sentence',uk:'Приховати субтитри для цього речення',tr:'Bu cümlenin altyazısını gizle',ru:'Скрыть субтитры для этой фразы',ar:'إخفاء ترجمة هذه الجملة',fa:'پنهان کردن زیرنویس این جمله'}))}</button>}
     {!hidden&&!page.narration&&visible>0&&activeLine&&<div className="pb-click-subtitle" aria-live="polite">{renderLine(activeLine,activeIndex)}</div>}

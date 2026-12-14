@@ -159,19 +159,31 @@ export const picturebookText:Record<string,Copy> = {
     en: "Banana peel", uk: "Бананова шкірка", tr: "Muz kabuğu", ru: "Банановая кожура", ar: "قشر الموز", fa: "پوست موز"
   },
   "孩子": {
-    zh: "孩子",
-    de: "Kind",
-    en: "Child", uk: "Дитина", tr: "Çocuk", ru: "Ребёнок", ar: "الطفل", fa: "کودک"
+    zh: "林明",
+    de: "Lin Ming",
+    en: "Lin Ming", uk: "Лінь Мін", tr: "Lin Ming", ru: "Линь Мин", ar: "لين مينغ", fa: "لین مینگ"
   },
   "工作人员": {
     zh: "工作人员",
     de: "Parkmitarbeiter",
     en: "Park staff", uk: "Працівник парку", tr: "Park görevlisi", ru: "Сотрудник парка", ar: "موظف الحديقة", fa: "کارمند پارک"
   },
+  "老人": {
+    zh: "老人", de: "Älterer Mann",
+    en: "Older man", uk: "Літній чоловік", tr: "Yaşlı adam", ru: "Пожилой мужчина", ar: "الرجل المسن", fa: "مرد سالخورده"
+  },
+  "陪护者": {
+    zh: "陪护者", de: "Begleitperson",
+    en: "Caregiver", uk: "Супроводжувач", tr: "Refakatçi", ru: "Сопровождающий", ar: "المرافق", fa: "همراه"
+  },
   "垃圾桶": {
     zh: "垃圾桶",
     de: "Mülltonne",
     en: "Bin", uk: "Смітник", tr: "Çöp kutusu", ru: "Урна", ar: "حاوية القمامة", fa: "سطل زباله"
+  },
+  "调色盘": {
+    zh: "调色盘", de: "Palette",
+    en: "Palette", uk: "Палітра", tr: "Palet", ru: "Палитра", ar: "لوحة الألوان", fa: "پالت رنگ"
   },
   "落叶": {
     zh: "落叶",
