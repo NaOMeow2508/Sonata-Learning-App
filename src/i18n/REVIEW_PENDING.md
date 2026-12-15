@@ -25,3 +25,5 @@ Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
 6. 学习页界面文字：data/learnText.ts（en、uk、tr、ru、ar、fa 为 AI 草稿，待审阅）。
 7. 学习内容 data/learning/S01E01/teil1.ts：77 个词、32 个句式、109 道题均为 AI 草稿（reviewState 全部为 pending），中文释义也未经审阅；冠词由开发者填写，未经德语审阅者核对。
 8. 释义目前只有中文；其他界面语言下卡片和题目的释义仍显示中文（页面上有提示）。
+
+9. 微课程 1 的界面文案（micro、microHint、microDone、noRecord、showText、tipLabel、itemsTitle、tryIt）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待母语审阅。

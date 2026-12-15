@@ -5,6 +5,7 @@ import {ArrowRight, Check, Heart, RotateCcw} from 'lucide-react';
 import {L} from '../data/learnText';
 import {REGISTRY} from '../data/learning/registry.ts';
 import type {Source, Tier} from '../data/learning/types.ts';
+import MicroLesson from './MicroLesson';
 import {VARIANTS, buildScenario} from '../data/learning/S01E01/scenario.ts';
 import SpeakButton from '../components/SpeakButton';
 import {holdingStorage, loadStore, updateStore} from '../services/learningStore.ts';
@@ -18,7 +19,7 @@ type Scope = Tier | 'all';
 type Entry = {id: string; tier: Tier; front: string; plural: string; zh: string; note: string; forms: string; example?: Source; scene: string; isPattern: boolean};
 type RunItem = {id: string; targetId?: string; prompt: string; options: string[]; answerIndex: number; adapted?: boolean};
 type Run = 'practice' | 'review' | 'scenario';
-type View = 'home' | 'words' | Run;
+type View = 'home' | 'words' | 'micro' | Run;
 type Filter = 'all' | 'words' | 'phrases' | 'saved' | 'wrong';
 
 const sources = new Map(REGISTRY.sources.map((s) => [s.id, s]));
@@ -96,6 +97,8 @@ export default function Learn({p, go, t, lang}: PageProps) {
       <div className="lesson-actions">{homeButton}</div></>;
   }
 
+  if (view === 'micro') return <><div className="page-heading"><span className="eyebrow">{t(L.eyebrow)}</span><h1>{t(L.micro)}</h1></div><MicroLesson t={t} lang={lang} onExit={() => setView('home')} onScenario={() => start('scenario')}/></>;
+
   if (view === 'words') {
     const list = scoped.filter(pass[filter]);
     const filters: [Filter, typeof L.all][] = [['all', L.all], ['words', L.wordsFilter], ['phrases', L.phrasesFilter], ['saved', L.savedFilter], ['wrong', L.wrongFilter]];
@@ -110,8 +113,8 @@ export default function Learn({p, go, t, lang}: PageProps) {
     <div className="adult-layout"><section className="lesson-feature"><span className="tag lavender">Teil 1</span>{scopePicker}
       <div className="record-number">{known}<span> / {total}</span></div><p>{t(L.known)}</p>
       <div className="progress-bar"><span style={{width: `${known / total * 100}%`}}/></div>
-      <div className="learn-actions"><button className="primary purple" onClick={() => setView('words')}>{t(L.words)}<ArrowRight size={18}/></button><button className="quiet-button" onClick={() => start('practice')}>{t(L.practice)}</button><button className="quiet-button" onClick={() => start('scenario')}>{t(L.scenario)}</button><button className="quiet-button" onClick={() => start('review')}>{t(L.review)} · {t(due.length ? L.reviewYes : L.reviewNo)}</button></div>
-      <small className="learn-note">{t(L.scenarioHint)}</small><small className="learn-note">{t(L.draft)}</small>{glossNote}</section></div>
+      <div className="learn-actions"><button className="primary purple" onClick={() => setView('words')}>{t(L.words)}<ArrowRight size={18}/></button><button className="quiet-button" onClick={() => start('practice')}>{t(L.practice)}</button><button className="quiet-button" onClick={() => setView('micro')}>{t(L.micro)}</button><button className="quiet-button" onClick={() => start('scenario')}>{t(L.scenario)}</button><button className="quiet-button" onClick={() => start('review')}>{t(L.review)} · {t(due.length ? L.reviewYes : L.reviewNo)}</button></div>
+      <small className="learn-note">{t(L.microHint)}</small><small className="learn-note">{t(L.scenarioHint)}</small><small className="learn-note">{t(L.draft)}</small>{glossNote}</section></div>
     <div className="learn-modules"><section className="info-card learn-soon"><h3>{t(L.part2)}</h3><p>{t(L.soon)}</p></section>
       <section className="info-card"><h3>{t(L.part3)}</h3><p>{p.adult.completed ? t(L.completed) : ''}</p><button className="quiet-button" onClick={() => go('lesson')}>{t(L.open)}</button></section></div></>;
 }
