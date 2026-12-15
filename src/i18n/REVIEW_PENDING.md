@@ -43,3 +43,10 @@ Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
 16. 结束页文字（ChildStory.tsx：“城市又整洁啦！”“Sonata感受到了更多的魔法，谢谢你！”）与 `AudioButton` 的停止/不可用提示（components/AudioButton.tsx）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待审阅。
 17. 录音 `child-adventure.mp3` 的实际口述内容与屏幕德语句是否一致、发音与语速，以及魔法音效 `magic.wav` 的听感：尚无人听审（Codex 复核文件与 Hub 原件逐字节相同，但无法听音）。
 18. 桶名统一后的成人说明（data/content.ts `chapter.binNames`，显示在母亲页“也是一堂生活小课”卡片）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待审阅；“各地可回收物范围不同”的表述需熟悉当地规则的审阅者确认。
+
+## 亲子共同任务：公园寻宝与一起收拾（2026-12-15）
+
+19. 全部界面文字在 `src/data/familyText.ts`：zh 为开发者草稿，**德语也是开发者草稿，需要德语母语者或 PO 核对**；其余 6 种语言（en、uk、tr、ru、ar、fa）为 AI 草稿，待母语审阅。
+20. 寻宝用的德语问答句式：“Wo ist die Zeitung?” / “Hier ist die Zeitung!”（名词和冠词取自第一课物品和桶名）；公园里 5 个新增词（das Eichhörnchen、die Brücke、der Ball、der Picknickkorb、die Schaukel）来自 Teil 2 候选词表，**PO 已决定保留（2026-12-15，选项 A）**，德语仍待真人核对，目前只用于寻宝，没有进入词汇测试。
+21. 一起收拾里的德语：玩具箱（das Spielzeug、die Kiste、das Auto、der Ball、das Buch、das Kuscheltier；Wo gehört das hin? / Das gehört in die Kiste. / Hilfst du mir bitte? / Fertig! Danke!）和叠衣服（die Wäsche、die Socke、die Hose、das T-Shirt、der Schrank、falten；Was ist das? / Das ist eine Hose. / Wir falten die Hose. / Das ist ein Paar. / Das gehört in den Schrank.）。词和句子均为开发者草稿，需 PO 确认是否符合 A1 教学目标，并确认是否纳入词汇表。
+22. 寻宝图（`public/treasure/park.jpg`、`public/printables/*`）为 AI 生成图；线稿版为程序从彩图自动提取，未经美术审阅。
