@@ -29,3 +29,59 @@
 
 .micro-card h3{margin:12px 0 4px}.micro-lines{list-style:none;padding:0;margin:8px 0;display:grid;gap:12px}.micro-lines li{display:grid;gap:4px}.micro-de{margin:0}.micro-hidden{font-size:1.4rem;letter-spacing:.2em}.micro-tip{margin:8px 0}
 .micro-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}.micro-table caption{text-align:start;font-weight:700;padding:4px 0}.micro-table th,.micro-table td{text-align:start;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);overflow-wrap:anywhere;vertical-align:top}.micro-try{margin-top:12px}
+
+/* Word book as a deck: one card, tap to turn, swipe to change word. */
+.deck{display:grid;gap:12px;margin:0 0 18px}
+.deck-card{position:relative;min-height:240px;padding:28px 24px;border-radius:26px;background:#fffaf3;border:2px solid #e8ddec;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;display:grid;align-content:center}
+.deck-card:focus-visible{outline:3px solid #927ba4;outline-offset:2px}
+.deck-card.learned{border-color:#71853d;background:#f6faee}
+.deck-face{display:grid;gap:14px;justify-items:center;text-align:center;animation:flip-in .28s ease-out}
+.deck-face .flip-de{font-size:34px}
+.deck-face .flip-example,.deck-face .flip-meta{text-align:start}
+.deck-tools{justify-content:center}
+.deck-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:16px;background:#dff0d4;color:#3f5a1f;font-size:14px;font-weight:700;animation:pop .35s ease-out}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.deck-nav .quiet-button{min-height:48px;display:inline-flex;align-items:center;gap:6px}
+.deck-nav .learn-count{margin:0}
+.flip-row .say-button[aria-pressed=true]{background:#dff0d4;border-color:#71853d;color:#3f5a1f;font-weight:700;animation:pop .35s ease-out}
+.learn-ready{margin:16px 0;background:#f6faee;border-color:#71853d}.learn-ready p{margin:0 0 12px;font-size:19px;font-weight:700;color:#3f5a1f}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.deck-face,.deck-badge,.flip-row .say-button[aria-pressed=true]{animation:none}}
+@media(max-width:600px){.deck-card{min-height:220px;padding:22px 16px}.deck-face .flip-de{font-size:30px}}
+.deck-round{display:block;text-align:center;font-weight:700;color:#3f5a1f}
+
+/* My learning record (shared card). */
+.learning-record h2{margin:0 0 6px}
+.record-parts{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:10px}
+.record-parts li{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.5;color:#50301f}
+.record-parts li>b{margin-inline-start:auto;font-weight:700;color:#674f77;text-align:end}
+.record-mark{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#eee3f3;color:#8e7d99}
+.record-mark.checked{background:#dff0d4;color:#3f5a1f}
+.record-parts .record-label{font-style:normal;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+
+/* Teil 3: my own words */
+.world-form { display: grid; gap: 14px; }
+.world-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.world-form legend { font-weight: 700; margin-bottom: 6px; }
+.world-pos label { border: 1px solid #d9d0ee; border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; gap: 6px; background: #fff; }
+.world-pos label.active { background: #ece6fb; border-color: #8b6fd6; font-weight: 700; }
+.world-pos input { accent-color: #6d4fc2; }
+.world-field { display: grid; gap: 6px; font-weight: 600; }
+.world-field input, .world-forms input { font: inherit; padding: 10px 12px; border: 1px solid #cfc6e6; border-radius: 12px; min-height: 44px; width: 100%; box-sizing: border-box; }
+.world-check { display: flex; gap: 8px; align-items: center; }
+.world-forms { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.world-forms legend { grid-column: 1 / -1; }
+.world-forms label { display: grid; gap: 4px; }
+.world-forms label span { color: #6d4fc2; font-weight: 700; }
+.form-error { color: #a12b2b; font-weight: 600; margin: 0; }
+.form-ok { color: #1f7a4d; font-weight: 600; margin: 0; display: flex; gap: 6px; align-items: center; }
+.world-list-title { margin: 22px 0 8px; font-size: 1.1rem; }
+.world-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.world-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border: 1px solid #e5def5; border-radius: 14px; }
+.world-list em { font-style: normal; color: #5a5470; }
+.world-ideas { margin: 6px 0 12px; padding-left: 20px; }
+.world-medal-state { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; background: #fff8e1; border-radius: 14px; }
+.world-medal { display: flex; gap: 10px; align-items: center; background: #fff8e1; }
+.record-medal { display: flex; gap: 8px; align-items: center; margin: 12px 0 0; color: #7a6a4a; }
+.record-medal.earned { color: #a8740a; font-weight: 700; }
+.record-medal small { font-weight: 400; }

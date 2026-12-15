@@ -6,7 +6,7 @@ import type {ReviewEntry} from './review.ts';
 export const STORE_KEY = 'kleine-welten-learning-v2';
 export const CORRUPT_KEY = 'kleine-welten-learning-v2.corrupt';
 export const V1_KEY = 'kleine-welten-v1';
-export const LIMITS = {entries: 1000, favorites: 500, idLength: 64, wrongCount: 999, rawEntries: 5000};
+export const LIMITS = {entries: 1000, favorites: 500, idLength: 64, wrongCount: 999, answers: 1_000_000, rawEntries: 5000};
 
 export type Stage = 'new' | 'recognized' | 'usable';
 export type LearningStore = {
@@ -16,9 +16,12 @@ export type LearningStore = {
   favorites: string[];
   review: Record<string, ReviewEntry>;
   wrong: Record<string, {count: number; lastAt: string}>;
+  /** Quiz answers (practice and review) and the finished lesson / situation, for the combined learning record. */
+  progress: Progress;
 };
+export type Progress = {answered: number; correct: number; micro: boolean; scenario: boolean};
 
-export type StorageLike = {getItem(key: string): string | null; setItem(key: string, value: string): void; /** true while a change exists only in memory */ unsaved?(): boolean};
+export type StorageLike = {getItem(key: string): string | null; setItem(key: string, value: string): void; /** true while a change (of `key`, or of any key when omitted) exists only in memory */ unsaved?(key?: string): boolean};
 
 export type LoadResult = {
   store: LearningStore;
@@ -33,10 +36,10 @@ export type LoadResult = {
 const FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);
 const ID_RE = /^[a-z0-9.:-]+$/;
 const STAGES: readonly Stage[] = ['new', 'recognized', 'usable'];
-const TOP_KEYS = ['schema', 'migration', 'targets', 'favorites', 'review', 'wrong'];
+const TOP_KEYS = ['schema', 'migration', 'targets', 'favorites', 'review', 'wrong', 'progress'];
 
 export function emptyStore(): LearningStore {
-  return {schema: 2, migration: null, targets: Object.create(null), favorites: [], review: Object.create(null), wrong: Object.create(null)};
+  return {schema: 2, migration: null, targets: Object.create(null), favorites: [], review: Object.create(null), wrong: Object.create(null), progress: {answered: 0, correct: 0, micro: false, scenario: false}};
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -106,6 +109,13 @@ export function validateStore(raw: unknown, today: string): {ok: true; store: Le
     store.wrong[k] = {count: v.count as number, lastAt: v.lastAt as string};
   }
 
+  if (raw.progress !== undefined) {
+    const g = raw.progress;
+    const count = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= LIMITS.answers;
+    if (!isObj(g) || !count(g.answered) || !count(g.correct) || (g.correct as number) > (g.answered as number) || typeof g.micro !== 'boolean' || typeof g.scenario !== 'boolean') return {ok: false, reason: 'bad progress'};
+    store.progress = {answered: g.answered as number, correct: g.correct as number, micro: g.micro, scenario: g.scenario};
+  }
+
   return {ok: true, store, repairs};
 }
 
@@ -133,7 +143,7 @@ export function saveStore(storage: StorageLike, store: LearningStore): boolean {
   try {
     const s = JSON.stringify(store);
     storage.setItem(STORE_KEY, s);
-    return storage.getItem(STORE_KEY) === s && !storage.unsaved?.();
+    return storage.getItem(STORE_KEY) === s && !storage.unsaved?.(STORE_KEY);
   } catch {
     return false;
   }
@@ -173,7 +183,7 @@ export function loadStore(storage: StorageLike, now: Date): LoadResult {
     if (v.repairs > 0) diagnostics.push(`repaired ${v.repairs} invalid due date(s)`);
     const evicted = capEntries(v.store);
     if (evicted.length) diagnostics.push(`evicted ${evicted.length} oldest target(s)`);
-    return {store: v.store, saveOk: !storage.unsaved?.(), backupOk: true, status: 'loaded', diagnostics};
+    return {store: v.store, saveOk: !storage.unsaved?.(STORE_KEY), backupOk: true, status: 'loaded', diagnostics};
   }
 
   // Corrupt: keep the raw text once, return an empty store. No retry loop.
@@ -198,6 +208,7 @@ export function updateStore(storage: StorageLike, now: Date, fn: (draft: Learnin
     favorites: [...base.store.favorites],
     review: {...base.store.review},
     wrong: {...base.store.wrong},
+    progress: {...base.store.progress},
   };
   fn(draft, today);
   const evicted = capEntries(draft);
@@ -220,7 +231,7 @@ export function holdingStorage(base: StorageLike): StorageLike {
   const held = new Map<string, string>();
   return {
     getItem: (k) => (held.has(k) ? held.get(k)! : base.getItem(k)),
-    unsaved: () => held.size > 0,
+    unsaved: (k) => (k === undefined ? held.size > 0 : held.has(k)), // per key, so one book's failed write never marks another saved/unsaved
     setItem(k, v) {
       try {
         base.setItem(k, v);

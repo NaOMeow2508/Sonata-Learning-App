@@ -35,3 +35,10 @@ test('章节的正确答案与双语内容完整',()=>{
  for(const q of chapter.quiz)assert.ok(q.options[q.answer]);
  assert.equal(chapter.items.length,3);assert.equal(chapter.quiz.length,2);
 });
+
+test('warm-up lesson: three bins with colour, literal meaning and what goes in / not; practice follows the episode',()=>{
+ for(const w of chapter.words){for(const k of ['gloss','colorName','literal','yes','no'])assert.ok(w[k].zh&&w[k].en,`${w.de} ${k}`);assert.match(w.de,/[Tt]onne$/);}
+ assert.deepEqual(chapter.words.map(w=>w.de),['die Papiertonne','die Wertstofftonne','die Biogut-Tonne']);
+ assert.equal(chapter.sentences.length,2);
+ assert.deepEqual(chapter.quiz.map(q=>q.options[q.answer]),['In die Wertstofftonne.','In die Biogut-Tonne.']);
+});

@@ -26,4 +26,11 @@ Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
 7. 学习内容 data/learning/S01E01/teil1.ts：77 个词、32 个句式、109 道题均为 AI 草稿（reviewState 全部为 pending），中文释义也未经审阅；冠词由开发者填写，未经德语审阅者核对。
 8. 释义目前只有中文；其他界面语言下卡片和题目的释义仍显示中文（页面上有提示）。
 
-9. 微课程 1 的界面文案（micro、microHint、microDone、noRecord、showText、tipLabel、itemsTitle、tryIt）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待母语审阅。
+9. 微课程 1 的界面文案（micro、microHint、microDone、showText、tipLabel、itemsTitle、tryIt；noRecord 已被 recordNote 取代）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待母语审阅。
+
+## 母亲端第二轮（2026-12-15，Codex 审查后补登记）
+
+10. 学习页新增/改写文案（data/learnText.ts）：learnedCount、canSayDone、allLearned、practiceEmpty、cardPrev/cardNext/cardHint、nextRound、roundNote、startLesson、scenarioDone、recordTitle/Hint/Words/Accuracy/Done/Todo/NoAnswers、recordNote，以及改名的 micro（“课程：这个放哪里？”）、openBook（“打开课本”）、worldTitle（“发现你的世界”）。zh/de 为原稿，其余 6 种语言为 AI 草稿，待母语审阅。
+11. 首页入口：data/homeFeatures.ts（三张功能卡的标题与副标题）及首页“每一小步都很珍贵。”一句；zh/de 为原稿，其余 6 种语言为 AI 草稿，待审阅。
+12. Teil 3 “发现你的世界”：data/worldText.ts 全部文案（头脑风暴提示、表单标签、错误提示、练习与奖章说明、needDifferent 等）；zh/de 为原稿，其余 6 种语言为 AI 草稿，待母语审阅。词类名称（名词、动词…）与表单提示须由德语教学审阅者确认用语。
+13. 三种垃圾桶的教学说明（data/content.ts `words[]` 的 gloss、colorName、literal、yes、no）：zh/en 为原稿，uk、tr、ru、ar、fa 已补齐（AI 草稿，待母语审阅）；德语界面显示英文释义。颜色与可放入/不可放入清单按德国（柏林）常见情况，各地可能不同。

@@ -1,4 +1,4 @@
-export type Route = 'home' | 'map' | 'story' | 'mother' | 'lesson' | 'learn' | 'tasks' | 'picturebook/s01e01' | 'picturebooks' | 'picturebooks/season-1' | 'picturebooks/season-2' | 'picturebooks/season-3' | 'picturebooks/season-4';
+export type Route = 'home' | 'map' | 'story' | 'mother' | 'lesson' | 'learn' | 'world' | 'tasks' | 'picturebook/s01e01' | 'picturebooks' | 'picturebooks/season-1' | 'picturebooks/season-2' | 'picturebooks/season-3' | 'picturebooks/season-4';
 import {isLang} from '../i18n/index.ts';
 import type {Lang} from '../i18n/index.ts';
 // appLanguage is the only stored language preference. Interface text, teaching translations and parent help all follow it.
@@ -27,5 +27,12 @@ export function advanceAdult(p:Progress):Progress {
  if(p.adult.paused||p.adult.completed)return p;
  const step=Math.min(4,p.adult.step+1);return {...p,adult:{step,paused:false,completed:step===4}};
 }
-export function getRoute(hash:string):Route {const value=hash.replace(/^#\/?/,'').replace(/^(picturebook\/s01e01)-sc0[12]$/,'$1');return ['home','map','story','mother','lesson','learn','tasks','picturebook/s01e01','picturebooks','picturebooks/season-1','picturebooks/season-2','picturebooks/season-3','picturebooks/season-4'].includes(value)?value as Route:'home';}
-
+export function getRoute(hash:string):Route {const value=hash.replace(/^#\/?/,'').split('?')[0].replace(/^(picturebook\/s01e01)-sc0[12]$/,'$1');return ['home','map','story','mother','lesson','learn','world','tasks','picturebook/s01e01','picturebooks','picturebooks/season-1','picturebooks/season-2','picturebooks/season-3','picturebooks/season-4'].includes(value)?value as Route:'home';}
+// Episode picker: the home cards open the season list first. `for` remembers which feature the chosen episode should open.
+export type PickTarget='map'|'mother'|'tasks';
+export const pickTargets:PickTarget[]=['map','mother','tasks'];
+export const hashFor=(route:Route,pick?:PickTarget|null)=>`#/${route}${pick?`?for=${pick}`:''}`;
+export function getPick(hash:string):PickTarget|null {
+ const m=/[?&]for=(map|mother|tasks)(?:&|$)/.exec(hash);const route=getRoute(hash);
+ return m&&route.startsWith('picturebooks')?m[1] as PickTarget:null;
+}

@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {ArrowRight, Eye} from 'lucide-react';
 import {L} from '../data/learnText';
 import {BINS, VARIANTS, buildScenario} from '../data/learning/S01E01/scenario.ts';
@@ -6,24 +6,26 @@ import {MICRO_LESSON} from '../data/learning/S01E01/microlesson.ts';
 import SpeakButton from '../components/SpeakButton';
 import type {PageProps} from '../types';
 
-// One short lesson: read/listen, then one question per step. Nothing is saved (no v2 field yet; see spec §4C).
-export default function MicroLesson({t, lang, onExit, onScenario}: {t: PageProps['t']; lang: PageProps['lang']; onExit: () => void; onScenario: () => void}) {
+// One short lesson: read/listen, then one question per step. Only finishing the lesson is recorded (learning record).
+export default function MicroLesson({t, lang, onDone, onExit, onScenario}: {t: PageProps['t']; lang: PageProps['lang']; onDone: () => void; onExit: () => void; onScenario: () => void}) {
   const steps = MICRO_LESSON.steps;
   const [i, setI] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const [chain] = useState(() => buildScenario(VARIANTS[0])); // options are shuffled once per visit
+  const finished = i >= steps.length;
+  useEffect(() => { if (finished) onDone(); }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps -- once per finished lesson
   const go = (n: number) => { setI(n); setRevealed(false); setPicked(null); };
 
-  if (i >= steps.length) return <section className="finish-card"><h1>{t(L.doneTitle)}</h1><p>{t(L.microDone)}</p><small className="learn-note">{t(L.noRecord)}</small>
+  if (i >= steps.length) return <section className="finish-card"><h1>{t(L.doneTitle)}</h1><p>{t(L.microDone)}</p><small className="learn-note">{t(L.recordNote)}</small>
     <div className="lesson-actions"><button className="primary purple" onClick={onScenario}>{t(L.scenario)}</button><button className="quiet-button" onClick={() => go(0)}>{t(L.again)}</button><button className="text-button" onClick={onExit}>{t(L.overview)}</button></div></section>;
 
   const s = steps[i];
   const q = s.tryStep === undefined ? undefined : chain[s.tryStep];
   const hide = !!s.listenFirst && !revealed;
   const answered = picked !== null;
-  return <section className="quiz-card micro-card"><p className="learn-count">{i + 1} / {steps.length}</p>
-    <h2>{s.title}</h2><p>{s.intro}</p>{i === 0 && <small className="learn-note">{t(L.noRecord)}</small>}
+  return <section className="quiz-card micro-card"><p className="learn-count"><bdi dir="ltr">{i + 1} / {steps.length}</bdi></p>
+    <h2>{s.title}</h2><p>{s.intro}</p>{i === 0 && <small className="learn-note">{t(L.recordNote)}</small>}
     <ul className="micro-lines">{s.lines.map((l, k) => <li key={l.de}>
       {l.speaker && <b>{l.speaker}</b>}
       {hide ? <span className="micro-hidden">{t(L.reply)} {k + 1}</span> : <p lang="de" className="flip-de micro-de">{l.de}</p>}

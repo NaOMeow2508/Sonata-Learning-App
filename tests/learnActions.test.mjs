@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {emptyStore, loadStore, updateStore, holdingStorage, STORE_KEY} from '../src/services/learningStore.ts';
-import {applyAnswer, toggleFavorite, toggleActive, practiceItems, practiceRound, reviewItems, shuffleOptions, pickExample, SESSION_SIZE} from '../src/services/learnActions.ts';
+import {applyAnswer, toggleFavorite, toggleActive, practiceItems, practiceRound, reviewItems, shuffleOptions, pickExample, isLearned, learnedQuizzes, SESSION_SIZE} from '../src/services/learnActions.ts';
 import {REGISTRY} from '../src/data/learning/registry.ts';
 import {SOURCES} from '../src/data/learning/S01E01/sources.ts';
 
@@ -279,3 +279,16 @@ for (const [name, mk] of [['throwing write', () => failing(true)], ['unreadable'
     assert.equal(data['kleine-welten-v1'], undefined);
   });
 }
+
+test('learned words: "I can say it" puts a word into the learned list, and practice only asks about learned words', () => {
+  const s = emptyStore();
+  const quizzes = REGISTRY.quizzes.slice(0, 4);
+  assert.deepEqual(learnedQuizzes(quizzes, s), []);
+  const ref = quizzes[1].targetId.replace(/:passive$/, '');
+  toggleActive(s, TODAY, ref);
+  assert.equal(isLearned(s, ref), true);
+  assert.deepEqual(learnedQuizzes(quizzes, s), [quizzes[1]]);
+  toggleActive(s, TODAY, ref);
+  assert.equal(isLearned(s, ref), false);
+  assert.deepEqual(learnedQuizzes(quizzes, s), []);
+});

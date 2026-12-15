@@ -17,12 +17,20 @@ export function applyAnswer(draft: LearningStore, today: string, targetId: strin
   if (mode === 'review') draft.review[targetId] = nextReviewState(normalizeEntry(existing ?? enterReview(today), today).entry, correct, today);
   else if (!existing) draft.review[targetId] = enterReview(today);
 
+  draft.progress.answered = Math.min(LIMITS.answers, draft.progress.answered + 1);
+  if (correct) draft.progress.correct = Math.min(draft.progress.answered, draft.progress.correct + 1);
+
   const prev = draft.targets[targetId]?.stage ?? 'new';
   draft.targets[targetId] = {stage: correct && prev === 'new' ? 'recognized' : prev, updatedAt: today};
   if (!correct) {
     const count = Math.min(LIMITS.wrongCount, (draft.wrong[targetId]?.count ?? 0) + 1);
     draft.wrong[targetId] = {count, lastAt: today};
   }
+}
+
+/** The finished lesson (micro) or situation practice (scenario) counts once for the learning record. */
+export function markDone(draft: LearningStore, what: 'micro' | 'scenario'): void {
+  draft.progress[what] = true;
 }
 
 export function toggleFavorite(draft: LearningStore, refId: string): void {
@@ -37,6 +45,12 @@ export function toggleActive(draft: LearningStore, today: string, refId: string)
   if (draft.targets[id]) delete draft.targets[id];
   else draft.targets[id] = {stage: 'usable', updatedAt: today};
 }
+
+/** A word or phrase is "learned" once the mother tapped "I can say it" on its card. */
+export const isLearned = (store: LearningStore, refId: string): boolean => !!store.targets[`${refId}:active`];
+
+/** Practice only asks about learned words (the quiz target is `<ref>:passive`). */
+export const learnedQuizzes = (quizzes: readonly QuizItem[], store: LearningStore): QuizItem[] => quizzes.filter((q) => isLearned(store, q.targetId.replace(/:passive$/, '')));
 
 export type Rng = () => number;
 const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
@@ -82,9 +96,12 @@ export function practiceItems(quizzes: readonly QuizItem[], store: LearningStore
  * and once every quiz of this scope has been shown, the scope's entries are dropped so a new cycle starts. Every cycle covers
  * the whole scope in ceil(n/size) rounds, whatever was answered.
  */
-export function practiceRound(quizzes: readonly QuizItem[], store: LearningStore, seen: Set<string>, size: number = SESSION_SIZE, rng: Rng = Math.random): QuizItem[] {
+export function practiceRound(quizzes: readonly QuizItem[], store: LearningStore, seen: Set<string>, size: number = SESSION_SIZE, rng: Rng = Math.random, missed: ReadonlySet<string> = new Set()): QuizItem[] {
   if (quizzes.length && quizzes.every((q) => seen.has(q.targetId))) quizzes.forEach((q) => seen.delete(q.targetId));
-  const round = practiceItems(quizzes, store, size, rng, seen);
+  // Questions answered wrong in the last rounds (and not yet answered right) are asked first; the rest of the round is filled as usual.
+  const first = shuffle(quizzes.filter((q) => missed.has(q.targetId)), rng).slice(0, size).map((q) => shuffleOptions(q, rng));
+  const rest = practiceItems(quizzes.filter((q) => !first.some((f) => f.id === q.id)), store, size - first.length, rng, seen);
+  const round = [...first, ...rest];
   round.forEach((q) => seen.add(q.targetId));
   return round;
 }
