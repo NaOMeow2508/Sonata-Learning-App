@@ -1,0 +1,28 @@
+/* Teil 1 learning screens. Reuses the adult-mode palette from AdultLearning.css. */
+.learn-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.learn-note{display:block;font-size:14px;line-height:1.7;color:#8a7696;margin-top:8px}
+.learn-modules{display:grid;gap:16px;margin-top:22px}
+.learn-modules .info-card p{margin:6px 0 12px}
+.learn-soon{opacity:.65}
+.learn-empty{font-size:17px;color:#8a7696}
+.learn-count{margin:0 0 8px;font-size:15px;color:#8a7696}
+.learn-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.learn-filters button{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #e4d6eb;background:#fffaf3;color:#665076;font-size:16px}
+.learn-filters button.active{background:#927ba4;border-color:#927ba4;color:#fff}
+.flip-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.flip-card{padding:24px;border-radius:24px;background:#fffaf3;border:1px solid #e8ddec}
+.flip-face{display:grid;gap:14px}
+.flip-face[hidden]{display:none}
+.flip-face:not([hidden]){animation:flip-in .28s ease-out}
+.flip-de{margin:0;font-size:28px;line-height:1.45;color:#674f77;overflow-wrap:anywhere}
+.flip-zh{margin:0;font-size:24px;line-height:1.5;color:#50301f}
+.flip-meta,.flip-example{margin:0;font-size:17px;line-height:1.7;color:#7c6857;overflow-wrap:anywhere}
+.flip-example small{font-size:15px;color:#8a7696}
+.flip-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.flip-row .quiet-button{min-height:48px;display:inline-flex;align-items:center;gap:8px}
+.flip-row .quiet-button[aria-pressed=true]{background:#ede1f4;border-color:#a78bb7}
+@keyframes flip-in{from{transform:rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.flip-face:not([hidden]){animation:none}}
+@media(max-width:600px){.flip-card{padding:20px 16px}.flip-de{font-size:26px}.flip-zh{font-size:22px}.learn-actions>*{width:100%}}
+
+.learn-scope{display:grid;gap:6px;margin:8px 0}.learn-scope>span{font-weight:700;font-size:.9rem}

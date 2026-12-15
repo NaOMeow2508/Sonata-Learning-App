@@ -18,7 +18,7 @@ export type LearningStore = {
   wrong: Record<string, {count: number; lastAt: string}>;
 };
 
-export type StorageLike = {getItem(key: string): string | null; setItem(key: string, value: string): void};
+export type StorageLike = {getItem(key: string): string | null; setItem(key: string, value: string): void; /** true while a change exists only in memory */ unsaved?(): boolean};
 
 export type LoadResult = {
   store: LearningStore;
@@ -133,7 +133,7 @@ export function saveStore(storage: StorageLike, store: LearningStore): boolean {
   try {
     const s = JSON.stringify(store);
     storage.setItem(STORE_KEY, s);
-    return storage.getItem(STORE_KEY) === s;
+    return storage.getItem(STORE_KEY) === s && !storage.unsaved?.();
   } catch {
     return false;
   }
@@ -173,7 +173,7 @@ export function loadStore(storage: StorageLike, now: Date): LoadResult {
     if (v.repairs > 0) diagnostics.push(`repaired ${v.repairs} invalid due date(s)`);
     const evicted = capEntries(v.store);
     if (evicted.length) diagnostics.push(`evicted ${evicted.length} oldest target(s)`);
-    return {store: v.store, saveOk: true, backupOk: true, status: 'loaded', diagnostics};
+    return {store: v.store, saveOk: !storage.unsaved?.(), backupOk: true, status: 'loaded', diagnostics};
   }
 
   // Corrupt: keep the raw text once, return an empty store. No retry loop.
@@ -208,5 +208,34 @@ export function updateStore(storage: StorageLike, now: Date, fn: (draft: Learnin
     backupOk: base.backupOk,
     status: base.status,
     diagnostics: [...base.diagnostics, ...(evicted.length ? [`evicted ${evicted.length} oldest target(s)`] : [])],
+  };
+}
+
+/**
+ * Storage that keeps what was not saved for sure. A value stays in memory (and is read back from there) until a write
+ * succeeded AND reading it back gives the same text; so a throwing setItem, an unreadable store or a stale read-back all keep
+ * the visit's actions. `unsaved()` stays true meanwhile, so a page opened again still warns. The write is retried on every save.
+ */
+export function holdingStorage(base: StorageLike): StorageLike {
+  const held = new Map<string, string>();
+  return {
+    getItem: (k) => (held.has(k) ? held.get(k)! : base.getItem(k)),
+    unsaved: () => held.size > 0,
+    setItem(k, v) {
+      try {
+        base.setItem(k, v);
+      } catch (e) {
+        held.set(k, v);
+        throw e;
+      }
+      let same = false;
+      try {
+        same = base.getItem(k) === v;
+      } catch {
+        same = false;
+      }
+      if (same) held.delete(k);
+      else held.set(k, v);
+    },
   };
 }

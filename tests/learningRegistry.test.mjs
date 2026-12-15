@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync, existsSync} from 'node:fs';
 import {REGISTRY} from '../src/data/learning/registry.ts';
 import {SOURCES, ALLOWED_RELEASES} from '../src/data/learning/S01E01/sources.ts';
-import {validateRegistry, buildSourceUsage, tokens, containsSeq, slugOf} from '../src/services/learningRegistry.ts';
+import {validateRegistry, buildSourceUsage, tokens, containsSeq, slugOf, teachingText} from '../src/services/learningRegistry.ts';
 
 const clone = () => structuredClone(REGISTRY);
 const check = (reg) => validateRegistry(reg, ALLOWED_RELEASES);
@@ -83,10 +83,11 @@ test('V1: unknown source id is rejected', () => {
   assert.ok(has(check(r), 'unknown source'));
 });
 
-test('V2: an unreferenced source is rejected', () => {
+test('V2 (relaxed): the fixture holds every published line, so uncited lines are allowed', () => {
   const r = clone();
-  r.sources = [...r.sources, {...r.sources[0], id: 'src.S01E01.SC01.99'}];
-  assert.ok(has(check(r), 'not referenced'));
+  r.sources = [...r.sources, {...r.sources[0], id: 'src.S01E01.SC01.99', text: 'Genau!', zh: '对！'}];
+  assert.deepEqual(check(r), []);
+  assert.equal(buildSourceUsage(r)['src.S01E01.SC01.99'], undefined);
 });
 
 test('V3: a source from an unregistered release version or wrong hash is rejected', () => {
@@ -109,17 +110,18 @@ test('V7 negative: app narration not in the published release is never matched',
 
 test('V8: quiz options must be registered; quiz target must exist', () => {
   const r = clone();
-  r.quizzes[0] = {...r.quizzes[0], options: ['Katze', 'Hallo']};
-  assert.ok(has(check(r), 'not a registered form or pattern'));
+  r.quizzes[0] = {...r.quizzes[0], options: ['Katze', 'Tisch']};
+  assert.ok(has(check(r), 'not a registered teaching text'));
   const r2 = clone();
   r2.quizzes[0] = {...r2.quizzes[0], targetId: 'lex.nothing.n.1:passive'};
   assert.ok(has(check(r2), 'does not reference a registered entity'));
 });
 
-test('reverse index covers every source and uses a null prototype', () => {
+test('reverse index maps every cited source to its entities and uses a null prototype', () => {
   const usage = buildSourceUsage(REGISTRY);
   assert.equal(Object.getPrototypeOf(usage), null);
-  for (const s of SOURCES) assert.ok(usage[s.id]?.length > 0, `orphan ${s.id}`);
+  for (const e of [...REGISTRY.lexemes, ...REGISTRY.patterns]) for (const sid of e.sourceIds) assert.ok(usage[sid].includes(e.id), `missing ${e.id} under ${sid}`);
+  assert.ok(Object.keys(usage).length > 100);
 });
 
 test('tokenization: quotes and punctuation are normalized', () => {
@@ -137,5 +139,68 @@ test('V9: fixture hashes match the published hub files when they are present', (
   for (const a of files) {
     const sha = createHash('sha256').update(readFileSync(new URL(a.file, dir))).digest('hex').toUpperCase();
     assert.equal(sha, a.sha256, a.file);
+  }
+});
+
+
+test('V9: every fixture line (German and Chinese) is verbatim in the published script', (t) => {
+  const file = new URL('../../project-hub/02_Episodes/E01_Waste_Sorting/AI_Release/' + ALLOWED_RELEASES[0].file, import.meta.url);
+  if (!existsSync(file)) {
+    t.skip('project-hub not adjacent: V9 text comparison skipped');
+    return;
+  }
+  const text = readFileSync(file, 'utf8');
+  assert.equal(SOURCES.length, 203);
+  for (const s of SOURCES) assert.ok(text.includes(`DE: ${s.text}`) && text.includes(`ZH: ${s.zh}`), s.id);
+});
+
+test('content: each lexeme and pattern has exactly one passive quiz, and the right answer is not always in the same position', () => {
+  const targets = [...REGISTRY.lexemes, ...REGISTRY.patterns].map((e) => `${e.id}:passive`).sort();
+  assert.deepEqual(REGISTRY.quizzes.map((q) => q.targetId).sort(), targets);
+  const positions = new Set(REGISTRY.quizzes.map((q) => q.answerIndex));
+  assert.equal(positions.size, 3);
+  for (const q of REGISTRY.quizzes) assert.equal(q.options.length, 3, q.id);
+  for (const p of REGISTRY.patterns) assert.ok(p.zh.trim(), p.id);
+});
+
+test('content: nouns carry article and plural (or are on the short uncountable list); notes and examples are consistent', () => {
+  const uncountable = new Set(['Magie', 'Papier', 'Plastik', 'Obst', 'Kompost', 'Glück']);
+  const ids = new Set(SOURCES.map((s) => s.id));
+  for (const l of REGISTRY.lexemes) {
+    if (l.pos === 'n') {
+      assert.ok(l.article, `${l.id} article`);
+      assert.ok(l.plural ? !uncountable.has(l.lemma) : uncountable.has(l.lemma), `${l.id} plural decision`);
+    } else assert.equal(l.plural, undefined, `${l.id} plural on a non-noun`);
+    if (l.exampleSourceId) assert.ok(ids.has(l.exampleSourceId) && l.sourceIds.includes(l.exampleSourceId), `${l.id} example`);
+  }
+  for (const p of REGISTRY.patterns) assert.ok(p.note.trim(), `${p.id} note`);
+  assert.deepEqual(REGISTRY.lexemes.filter((l) => l.pos === 'qw').map((l) => l.lemma), ['wer', 'wo', 'was', 'warum', 'wohin', 'wann']);
+});
+
+test('V8 (revised): the right option is the target teaching text; an option from another entity is a valid distractor only', () => {
+  const r = clone();
+  const q = r.quizzes[0];
+  r.quizzes[0] = {...q, answerIndex: (q.answerIndex + 1) % q.options.length};
+  assert.ok(has(check(r), "the right option is not the target's teaching text"));
+  const e = REGISTRY.lexemes.find((l) => l.lemma === 'Katze');
+  assert.equal(teachingText(e), 'die Katze');
+  assert.equal(teachingText(REGISTRY.lexemes.find((l) => l.lemma === 'helfen')), 'helfen');
+});
+
+test('V10: an example line outside the entity sources is rejected', () => {
+  const r = clone();
+  r.lexemes[0].exampleSourceId = 'src.S01E01.SC06.19';
+  assert.ok(has(check(r), 'exampleSourceId is not one of its sourceIds'));
+});
+test('tiers: every entity has one; the core is small (20–30 words, 8–12 phrases) and holds the help–ask–thank chain', () => {
+  const tier = (list, t) => list.filter((e) => e.tier === t);
+  for (const e of [...REGISTRY.lexemes, ...REGISTRY.patterns]) assert.ok(['core', 'theme', 'story'].includes(e.tier), e.id);
+  const coreWords = tier(REGISTRY.lexemes, 'core').length;
+  const corePhrases = tier(REGISTRY.patterns, 'core').length;
+  assert.ok(coreWords >= 20 && coreWords <= 30, `core words ${coreWords}`);
+  assert.ok(corePhrases >= 8 && corePhrases <= 12, `core phrases ${corePhrases}`);
+  for (const t of ['theme', 'story']) assert.ok(tier(REGISTRY.lexemes, t).length > 0 && tier(REGISTRY.patterns, t).length > 0, t);
+  for (const slug of ['koennen-sie-helfen', 'wohin-kommt', 'in-die-wertstofftonne', 'danke-fuer-ihre-hilfe', 'gern-geschehen']) {
+    assert.equal(REGISTRY.patterns.find((p) => p.slug === slug).tier, 'core', slug);
   }
 });

@@ -19,3 +19,9 @@ Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
 - 德语专有名称（Papiertonne、Biotonne、Gelbe Tonne）保留德语，各语言未另行本地化；如需本地化，应由审阅者提出。
 - 阿拉伯语与波斯语的人名 Sonata、Marzipan 为音译，需确认是否采用其他写法。
 - 德语 UI 文案中的既有问题（“hervorgehobene Wörtern”“Ohne Automatische Untertiteln”）未改动，属于原有德语文本。
+
+## 母亲端学习（2026-12-15 新增）
+
+6. 学习页界面文字：data/learnText.ts（en、uk、tr、ru、ar、fa 为 AI 草稿，待审阅）。
+7. 学习内容 data/learning/S01E01/teil1.ts：77 个词、32 个句式、109 道题均为 AI 草稿（reviewState 全部为 pending），中文释义也未经审阅；冠词由开发者填写，未经德语审阅者核对。
+8. 释义目前只有中文；其他界面语言下卡片和题目的释义仍显示中文（页面上有提示）。

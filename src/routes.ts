@@ -6,6 +6,7 @@ export const ROUTE_IDS = [
   'story',
   'mother',
   'lesson',
+  'learn',
   'tasks',
   'picturebook/s01e01',
   'picturebooks',
@@ -30,15 +31,15 @@ export type RouteMeta = {
 
 export function routeMeta(route: RouteId): RouteMeta {
   const child = route === 'map' || route === 'story';
-  const mother = route === 'mother' || route === 'lesson';
+  const mother = route === 'mother' || route === 'lesson' || route === 'learn';
   let navParent: RouteMeta['navParent'] = null;
   if (route === 'home' || route === 'map' || route === 'mother' || route === 'tasks') navParent = route;
   if (route === 'story') navParent = 'map';
-  if (route === 'lesson') navParent = 'mother';
+  if (route === 'lesson' || route === 'learn') navParent = 'mother';
   const backTarget: RouteId =
     route === 'story'
       ? 'map'
-      : route === 'lesson'
+      : route === 'lesson' || route === 'learn'
         ? 'mother'
         : route.startsWith('picturebook/')
           ? 'picturebooks/season-1'

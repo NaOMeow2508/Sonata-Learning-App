@@ -48,6 +48,12 @@ const sameSet = (a: string[], b: string[]) => {
   return sa.length === sb.length && sa.every((v, i) => v === sb[i]);
 };
 
+/** Text a learner sees for an entity and the only form quiz options may take: article + lemma for nouns, lemma otherwise, the full text for patterns. */
+export function teachingText(e: Registry['lexemes'][number] | Registry['patterns'][number]): string {
+  if (e.kind === 'pattern') return e.text;
+  return e.article ? `${e.article} ${e.lemma}` : e.lemma;
+}
+
 const key = (s: string) => s.normalize('NFC').trim().toLowerCase();
 
 /** Returns a list of human-readable errors; an empty list means the registry passes. */
@@ -108,12 +114,11 @@ export function validateRegistry(reg: Registry, allowed: readonly AllowedRelease
   }
 
   // --- References: V1, V4, V5, V6 ---
-  const referenced = new Set<string>();
   for (const l of reg.lexemes) {
     if (l.sourceIds.length === 0) err(`${l.id}: sourceIds must not be empty (Teil 1 requires a P source)`);
+    if (l.exampleSourceId && !l.sourceIds.includes(l.exampleSourceId)) err(`${l.id}: exampleSourceId is not one of its sourceIds`);
     for (const sid of l.sourceIds) {
       if (!srcIds.has(sid)) err(`${l.id}: unknown source ${sid} (V1)`);
-      referenced.add(sid);
     }
     const expected = reg.sources
       .filter((s) => l.forms.some((f) => containsSeq(srcTok.get(s.id) ?? [], tokens(f))))
@@ -127,18 +132,16 @@ export function validateRegistry(reg: Registry, allowed: readonly AllowedRelease
     if (p.sourceIds.length === 0) err(`${p.id}: sourceIds must not be empty`);
     for (const sid of p.sourceIds) {
       if (!srcIds.has(sid)) err(`${p.id}: unknown source ${sid} (V1)`);
-      referenced.add(sid);
     }
     const expected = reg.sources.filter((s) => containsSeq(srcTok.get(s.id) ?? [], tokens(p.text))).map((s) => s.id);
     if (!sameSet(expected, p.sourceIds)) err(`${p.id}: sourceIds ${JSON.stringify(p.sourceIds)} must equal computed ${JSON.stringify(expected)} (V5)`);
   }
 
-  // --- V2: no orphan sources ---
-  for (const s of reg.sources) if (!referenced.has(s.id)) err(`source ${s.id} is not referenced by any entity (V2)`);
-
   // --- V8: quizzes ---
   const quizIds = new Set<string>();
-  const registeredTokens = new Set<string>([...formOwner.keys(), ...patText.keys()]);
+  // V8 (revised 2026-12-15): options are teaching texts (article + lemma, or the pattern text), and the right one must be the target's own.
+  const entities = new Map<string, Registry['lexemes'][number] | Registry['patterns'][number]>([...reg.lexemes, ...reg.patterns].map((e) => [e.id, e]));
+  const shown = new Set([...entities.values()].map(teachingText));
   for (const q of reg.quizzes) {
     if (quizIds.has(q.id)) err(`duplicate quiz id ${q.id}`);
     quizIds.add(q.id);
@@ -146,9 +149,11 @@ export function validateRegistry(reg: Registry, allowed: readonly AllowedRelease
     if (!ids.has(refId)) err(`${q.id}: targetId ${q.targetId} does not reference a registered entity (V8)`);
     if (q.options.length < 2) err(`${q.id}: needs at least two options`);
     if (!Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex >= q.options.length) err(`${q.id}: answerIndex out of range`);
+    const target = entities.get(refId);
+    if (target && q.options[q.answerIndex] !== teachingText(target)) err(`${q.id}: the right option is not the target's teaching text (V8)`);
     if (new Set(q.options.map((o) => tokens(o).join(' '))).size !== q.options.length) err(`${q.id}: options must be distinct`);
     for (const o of q.options) {
-      if (!registeredTokens.has(tokens(o).join(' '))) err(`${q.id}: option "${o}" is not a registered form or pattern (V8)`);
+      if (!shown.has(o)) err(`${q.id}: option "${o}" is not a registered teaching text (V8)`);
     }
   }
 
