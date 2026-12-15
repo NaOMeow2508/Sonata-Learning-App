@@ -16,7 +16,7 @@ Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
 ## 需要特别注意
 
 - 儿童相关文本（绘本台词、儿童任务）的语气与用词，需由熟悉 3–7 岁儿童读物的母语者确认。
-- 德语专有名称（Papiertonne、Biotonne、Gelbe Tonne）保留德语，各语言未另行本地化；如需本地化，应由审阅者提出。
+- 德语专有名称（Papiertonne、Wertstofftonne、Biogut-Tonne；2026-12-15 起儿童端与母亲端统一，Gelbe Tonne、Biotonne 只在成人说明里作为常见叫法出现）保留德语，各语言未另行本地化；如需本地化，应由审阅者提出。
 - 阿拉伯语与波斯语的人名 Sonata、Marzipan 为音译，需确认是否采用其他写法。
 - 德语 UI 文案中的既有问题（“hervorgehobene Wörtern”“Ohne Automatische Untertiteln”）未改动，属于原有德语文本。
 
@@ -34,3 +34,12 @@ Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
 11. 首页入口：data/homeFeatures.ts（三张功能卡的标题与副标题）及首页“每一小步都很珍贵。”一句；zh/de 为原稿，其余 6 种语言为 AI 草稿，待审阅。
 12. Teil 3 “发现你的世界”：data/worldText.ts 全部文案（头脑风暴提示、表单标签、错误提示、练习与奖章说明、needDifferent 等）；zh/de 为原稿，其余 6 种语言为 AI 草稿，待母语审阅。词类名称（名词、动词…）与表单提示须由德语教学审阅者确认用语。
 13. 三种垃圾桶的教学说明（data/content.ts `words[]` 的 gloss、colorName、literal、yes、no）：zh/en 为原稿，uk、tr、ru、ar、fa 已补齐（AI 草稿，待母语审阅）；德语界面显示英文释义。颜色与可放入/不可放入清单按德国（柏林）常见情况，各地可能不同。
+
+
+## 儿童冒险第二轮（2026-12-15）
+
+14. 新增 6 个分类物品的名称与提示（data/content.ts 的 `items`：果汁盒、苹果核、纸箱、塑料袋、橘子皮、旧练习本）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待母语审阅；提示语须由熟悉 3–7 岁儿童读物的母语者确认语气。
+15. 儿童冒险主页卡片标题与主页底部提示（`chapter.title`“一起来收集城市里的魔法吧！”、“一共 n 个小物品”）、冒险故事开场句（`chapter.story`“让我们帮助旧东西找到新归属吧！”，德语句另有真人录音 `public/audio/child-adventure.mp3`）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待审阅。
+16. 结束页文字（ChildStory.tsx：“城市又整洁啦！”“Sonata感受到了更多的魔法，谢谢你！”）与 `AudioButton` 的停止/不可用提示（components/AudioButton.tsx）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待审阅。
+17. 录音 `child-adventure.mp3` 的实际口述内容与屏幕德语句是否一致、发音与语速，以及魔法音效 `magic.wav` 的听感：尚无人听审（Codex 复核文件与 Hub 原件逐字节相同，但无法听音）。
+18. 桶名统一后的成人说明（data/content.ts `chapter.binNames`，显示在母亲页“也是一堂生活小课”卡片）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待审阅；“各地可回收物范围不同”的表述需熟悉当地规则的审阅者确认。

@@ -19,3 +19,20 @@ export function chime(): void {
     });
   } catch { /* no audio: the colour change still shows the result */ }
 }
+
+let magicPlayer: HTMLAudioElement | null = null;
+
+/** The magic sound of the picturebook (SC01 effects folder), played when the child finds the right bin. One player is reused, so quick answers restart it instead of stacking copies. */
+export function magic(): void {
+  try {
+    magicPlayer ??= new Audio('/picturebook/s01e01-sc01/audio/magic.wav');
+    magicPlayer.pause();
+    magicPlayer.currentTime = 0;
+    void magicPlayer.play().catch(() => { /* blocked or missing audio: the star and the text still tell the child it was right */ });
+  } catch { /* no Audio support */ }
+}
+
+/** Ends the magic sound (the page was paused or left). */
+export function stopMagic(): void {
+  try { magicPlayer?.pause(); if (magicPlayer) magicPlayer.currentTime = 0; } catch { /* nothing to stop */ }
+}
