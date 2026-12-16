@@ -24,7 +24,7 @@ Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
 
 6. 学习页界面文字：data/learnText.ts（en、uk、tr、ru、ar、fa 为 AI 草稿，待审阅）。
 7. 学习内容 data/learning/S01E01/teil1.ts：77 个词、32 个句式、109 道题均为 AI 草稿（reviewState 全部为 pending），中文释义也未经审阅；冠词由开发者填写，未经德语审阅者核对。
-8. 释义目前只有中文；其他界面语言下卡片和题目的释义仍显示中文（页面上有提示）。
+8. ~~释义目前只有中文~~ → 2026-12-16 已补齐：Teil 1 的词义、教学提示、句型释义、203 条例句译文、微课程文字、情境练习与题目问句，均有 en、uk、tr、ru、ar、fa 版本（德语界面显示英文）。文件：`data/learning/S01E01/teil1Tr*.ts`（约 390 条文本）。**全部为 AI 草稿，待各语言母语者审阅**；特别请注意：(a) 角色性别（Sonata 是猫，按女性写；林明按男性写；乌/俄/阿语的动词和称呼随之变化）；(b) 德语教学提示在各语言里的讲解是否清楚（du/Sie、Wo/Wohin、suchen/finden 等）；(c) 垃圾桶名称保持德语，其余用各语言通用说法；(d) 角色名统一用拉丁字母（Lin Ming、Sonata、Marzipan）。
 
 9. 微课程 1 的界面文案（micro、microHint、microDone、showText、tipLabel、itemsTitle、tryIt；noRecord 已被 recordNote 取代）：zh/de 为原稿，其余 6 种语言为 AI 草稿，待母语审阅。
 

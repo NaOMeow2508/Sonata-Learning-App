@@ -1,6 +1,6 @@
 import './AdultLearning.css';
 import './Learn.css';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {ArrowRight} from 'lucide-react';
 import {L} from '../data/learnText';
 import {REGISTRY} from '../data/learning/registry.ts';
@@ -19,6 +19,7 @@ import {applyAnswer, isLearned, learnedQuizzes, markDone, pickExample, practiceR
 import {chime} from '../services/sfx.ts';
 import {backGuard} from '../services/backGuard.ts';
 import {teachingText} from '../services/learningRegistry.ts';
+import {tz, tzPrompt} from '../data/learning/S01E01/teil1Tr.ts';
 import {localToday} from '../services/review.ts';
 import type {PageProps} from '../types';
 
@@ -62,12 +63,14 @@ export default function Learn({t, lang}: PageProps) {
   const [scope, setScope] = useState<Scope>('core');
   const [session, setSession] = useState<{items: RunItem[]; key: number}>({items: [], key: 0});
   const store = state.store;
+  // Meanings, hints and example translations follow the interface language (Chinese is the source text).
+  const entries = useMemo(() => ENTRIES.map((e) => ({...e, zh: tz(e.zh, lang), note: tz(e.note, lang), example: e.example && {...e.example, zh: tz(e.example.zh, lang)}})), [lang]);
   const today = localToday(new Date());
   const act = (fn: (d: LearningStore, today: string) => void) => setState(updateStore(storage(), new Date(), fn));
 
   // The round's questions are fixed when it starts, so answering does not reshuffle what is left.
   const inScope = (tier: Tier) => scope === 'all' || tier === scope;
-  const scoped = ENTRIES.filter((e) => inScope(e.tier));
+  const scoped = entries.filter((e) => inScope(e.tier));
   const scopedQuizzes = REGISTRY.quizzes.filter((q) => inScope(TIER_OF.get(q.targetId.replace(/:passive$/, ''))!));
   const start = (v: Run) => {
     const items: RunItem[] = v === 'review' ? reviewItems(REGISTRY.quizzes, store, today) : v === 'practice' ? practiceRound(learnedQuizzes(scopedQuizzes, store), store, seen.current, undefined, undefined, missed.current) : buildScenario(VARIANTS[Math.floor(Math.random() * VARIANTS.length)]);
@@ -87,7 +90,7 @@ export default function Learn({t, lang}: PageProps) {
   const tierNames: [Scope, typeof L.all][] = [['core', L.tierCore], ['theme', L.tierTheme], ['story', L.tierStory], ['all', L.all]];
   const hints: Record<Scope, typeof L.all | null> = {core: L.tierCoreHint, theme: L.tierThemeHint, story: L.tierStoryHint, all: null};
   const scopePicker = <div className="learn-scope"><span id="scope-label">{t(L.tierTitle)}</span><div className="learn-filters" role="group" aria-labelledby="scope-label">{tierNames.map(([id, label]) => <button key={id} className={scope === id ? 'active' : ''} aria-pressed={scope === id} onClick={() => setScope(id)}>{t(label)}</button>)}</div>{hints[scope] && <small className="learn-note">{t(hints[scope]!)}</small>}</div>;
-  const glossNote = lang !== 'zh' && <small className="learn-note">{t(L.glossNote)}</small>;
+  const glossNote = lang === 'de' && <small className="learn-note">{t(L.glossNote)}</small>;
   const homeButton = <button className="text-button" onClick={() => setView('home')}>{t(L.overview)}</button>;
   const warning = !state.saveOk && <p className="storage-warning" role="alert">{t(L.storageWarning)}</p>;
 
@@ -95,7 +98,7 @@ export default function Learn({t, lang}: PageProps) {
     const items = session.items;
     return <><div className="page-heading"><span className="eyebrow">{t(L.eyebrow)}</span><h1>{t(view === 'review' ? L.review : view === 'scenario' ? L.scenario : L.practice)}</h1></div>{warning}
       {items.length === 0 ? <section className="info-card"><p>{t(view === 'practice' ? L.practiceEmpty : L.reviewNo)}</p></section> :
-        <QuizRun key={`${view}-${session.key}`} items={items} t={t} onAnswer={(targetId, ok) => { if (view !== 'scenario' && targetId) { if (view === 'practice') { if (ok) missed.current.delete(targetId); else missed.current.add(targetId); } act((d, day) => applyAnswer(d, day, targetId, ok, view)); } }} onDone={view === 'scenario' ? () => act((d) => markDone(d, 'scenario')) : undefined} next={view === 'scenario' ? {label: L.scenarioDone, run: () => start('practice')} : undefined} onAgain={() => start(view)} onExit={() => setView('home')}/>}
+        <QuizRun key={`${view}-${session.key}`} items={items} t={t} tp={(s) => tzPrompt(s, lang)} onAnswer={(targetId, ok) => { if (view !== 'scenario' && targetId) { if (view === 'practice') { if (ok) missed.current.delete(targetId); else missed.current.add(targetId); } act((d, day) => applyAnswer(d, day, targetId, ok, view)); } }} onDone={view === 'scenario' ? () => act((d) => markDone(d, 'scenario')) : undefined} next={view === 'scenario' ? {label: L.scenarioDone, run: () => start('practice')} : undefined} onAgain={() => start(view)} onExit={() => setView('home')}/>}
       <div className="lesson-actions">{homeButton}</div></>;
   }
 
