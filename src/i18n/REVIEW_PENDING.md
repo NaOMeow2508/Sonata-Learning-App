@@ -50,3 +50,12 @@ Status date: 2026-11-30. Scope: multilingual architecture phase 2 (2A–2D).
 20. 寻宝用的德语问答句式：“Wo ist die Zeitung?” / “Hier ist die Zeitung!”（名词和冠词取自第一课物品和桶名）；公园里 5 个新增词（das Eichhörnchen、die Brücke、der Ball、der Picknickkorb、die Schaukel）来自 Teil 2 候选词表，**PO 已决定保留（2026-12-15，选项 A）**，德语仍待真人核对，目前只用于寻宝，没有进入词汇测试。
 21. 一起收拾里的德语：玩具箱（das Spielzeug、die Kiste、das Auto、der Ball、das Buch、das Kuscheltier；Wo gehört das hin? / Das gehört in die Kiste. / Hilfst du mir bitte? / Fertig! Danke!）和叠衣服（die Wäsche、die Socke、die Hose、das T-Shirt、der Schrank、falten；Was ist das? / Das ist eine Hose. / Wir falten die Hose. / Das ist ein Paar. / Das gehört in den Schrank.）。词和句子均为开发者草稿，需 PO 确认是否符合 A1 教学目标，并确认是否纳入词汇表。
 22. 寻宝图（`public/treasure/park.jpg`、`public/printables/*`）为 AI 生成图；线稿版为程序从彩图自动提取，未经美术审阅。
+
+## 亲子现实任务 1：Sonata 的魔法风车（2026-12-16，替换“给报纸找个家”）
+
+23. 全部文字在 `src/data/windmillText.ts`：zh 与 de 为开发者草稿（**德语需母语者核对**），en、uk、tr、ru、ar、fa 为 AI 草稿，待母语审阅。每个德语词和句子带 `src` 来源标记：`script`（母亲端 Teil 1 已学：Papier、Zeitung、alt、Magie）、`family`（已在“一起收拾”中）、`new`（本次新增，待 PO 审核）。
+24. 新增德语词 6 个（das Windrad、der Wind、die Schere、der Strohhalm、die Musterklammer、pusten）和句子 9 个（Das ist altes Papier. / Wir falten das Papier. / Die Ecke kommt in die Mitte. / Hier ist die Klammer. / Es dreht sich! Das ist Magie! / Schau! Das ist mein Windrad! / Wo ist der Wind? / Hier ist der Wind! / Das gehört in die Papiertonne.），需 PO 确认是否符合 A1 目标，以及是否纳入词汇表（目前只用于本任务）。
+25. 手工步骤（尤其第 5 步用开尾钉与吸管垫圈固定）、安全提示、Upcycling 说明和“风车 → 纸类回收”的衔接，均未经真人实际制作验证，需 PO 或家长试做后确认。
+26. 6 张步骤插图为即梦 AI 生成（提示词见 `project-hub/06_Collaboration/Handoffs/S01E01_Windmill_Task_Handoff_2026-12-16.md`），原图在 `project-hub/03_Visual_Assets/app用图/S01E01/1–6.png`，已压成 1200 px JPG 放入 `public/windmill/step-1.jpg … step-6.jpg`；图 6 同时作页面封面。缺图时回退到步骤图标。AI 生成图须 PO 美术审核（注意：步骤 1 用报纸，步骤 2–5 为彩色双面纸，材料不一致）。
+27. 朗读使用浏览器本地德语语音（与寻宝、收拾一致），没有真人录音；无本地德语语音的设备只显示文字提示。
+28. **PO 决定（2026-12-16）**：第 24 条的 6 个新增词只留在“魔法风车”任务内，不纳入母亲端词汇表、不进测试（选项 A1）；9 个新增句子全部保留（选项 B1）。德语仍待母语者核对。

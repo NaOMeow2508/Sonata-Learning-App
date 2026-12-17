@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, statSync} from 'node:fs';
 import {chapter} from '../src/data/content.ts';
 import {FT, TIDY} from '../src/data/familyText.ts';
+import {WM, wmPicture} from '../src/data/windmillText.ts';
+import {LEXEMES} from '../src/data/learning/S01E01/teil1.ts';
 import {FAMILY_KEY, HUNT_TARGETS, TIDY_STEPS, answerDe, askDe, emptyTidy, isHit, loadTidy, nextOpen, parseTidy, saveTidy} from '../src/services/familyTasks.ts';
 
 const LANGS = ['zh', 'de', 'en', 'uk', 'tr', 'ru', 'ar', 'fa'];
@@ -114,11 +116,61 @@ test('tidy and hunt texts: every language is filled; each activity has 4 steps, 
   assert.deepEqual(TIDY.clothes.sentences.map((s) => s.de), ['Was ist das?', 'Wir falten die Hose.', 'Das ist ein Paar.', 'Das gehört in den Schrank.']);
 });
 
-test('family tasks page: the list offers the newspaper task, the treasure hunt and tidying up; the hunt offers both downloads', () => {
+test('family tasks page: the list offers the windmill (first, replacing the newspaper task), the treasure hunt and tidying up; the hunt offers both downloads', () => {
   const page = readFileSync(file('src/pages/RealTasks.tsx'), 'utf8');
-  for (const id of ["'news'", "'hunt'", "'tidy'"]) assert.ok(page.includes(id), id);
-  assert.ok(page.includes('<TreasureHunt') && page.includes('<TidyUp') && page.includes('<Newspaper'));
+  for (const id of ["'windmill'", "'hunt'", "'tidy'"]) assert.ok(page.includes(id), id);
+  assert.ok(page.includes('<TreasureHunt') && page.includes('<TidyUp') && page.includes('<Windmill'));
+  assert.ok(!page.includes('<Newspaper') && !page.includes("'news'"));
+  assert.ok(page.indexOf("id:'windmill'") < page.indexOf("id:'hunt'") && page.indexOf("id:'hunt'") < page.indexOf("id:'tidy'"));
   const hunt = readFileSync(file('src/pages/TreasureHunt.tsx'), 'utf8');
   assert.ok(hunt.includes('/printables/schatzsuche-farbe.jpg') && hunt.includes('/printables/schatzsuche-umriss.png'));
   assert.ok(hunt.includes('download="schatzsuche-farbe.jpg"') && hunt.includes('download="schatzsuche-umriss.png"'));
+});
+
+const wmSentences = () => [WM.inviteSay, ...WM.steps.map((s) => s.say), WM.showSay, ...WM.outdoor.flatMap((o) => o.say)];
+const wmCopies = () => [WM.title, WM.sub, WM.invite, WM.upcycling, WM.showTitle, WM.showText, WM.outTitle, WM.done, WM.safetyTitle, ...WM.materials, ...WM.safety, ...WM.steps.map((s) => s.text), ...WM.outdoor.map((o) => o.text), ...WM.words.map((w) => w.tr), ...wmSentences().map((s) => s.tr)];
+
+test('windmill: every text is filled in all 8 languages; 6 steps, each with one German sentence; materials, outdoor ideas and safety notes exist', () => {
+  for (const x of wmCopies()) for (const l of LANGS) assert.ok(x[l] && x[l].trim(), `${x.zh} ${l}`);
+  assert.equal(WM.steps.length, 6);
+  assert.ok(WM.materials.length >= 5 && WM.outdoor.length === 3 && WM.safety.length >= 4 && WM.words.length >= 10);
+  assert.equal(wmPicture(WM.steps.length), '/windmill/step-6.jpg');
+});
+
+test('windmill: every German word and sentence names its source; "script" words are in the mother\'s Teil 1 list, "family" ones are in the tidy-up task, and "new" ones are the only drafts for PO review', () => {
+  const lemmas = new Set(LEXEMES.map((l) => l.lemma.toLowerCase()));
+  const tidyWords = new Set(Object.values(TIDY).flatMap((a) => a.words.map((w) => w.de)));
+  const tidySentences = new Set(Object.values(TIDY).flatMap((a) => a.sentences.map((s) => s.de)));
+  for (const w of WM.words) {
+    assert.ok(['script', 'family', 'new'].includes(w.src), w.de);
+    assert.match(w.de, /^(der|die|das) |^[a-zäöüß]+$/, w.de);
+    if (w.src === 'script') assert.ok(lemmas.has(w.de.replace(/^(der|die|das) /, '').toLowerCase()), `${w.de} is not in Teil 1`);
+    if (w.src === 'family') assert.ok(tidyWords.has(w.de), w.de);
+  }
+  for (const s of wmSentences()) {
+    assert.ok(['family', 'new'].includes(s.src), s.de);
+    if (s.src === 'family') assert.ok(tidySentences.has(s.de), s.de);
+  }
+  assert.deepEqual(WM.words.filter((w) => w.src === 'new').map((w) => w.de), ['das Windrad', 'der Wind', 'die Schere', 'der Strohhalm', 'die Musterklammer', 'pusten']);
+  assert.deepEqual(WM.steps.map((s) => s.say.de), ['Das ist altes Papier.', 'Wir falten das Papier.', 'Hilfst du mir bitte?', 'Die Ecke kommt in die Mitte.', 'Hier ist die Klammer.', 'Es dreht sich! Das ist Magie!']);
+});
+
+test('windmill: the other tasks are untouched (tidy-up still saves under its own key) and the page keeps the safety note and the outdoor part', () => {
+  const page = readFileSync(file('src/pages/Windmill.tsx'), 'utf8');
+  assert.ok(page.includes('WM.safety') && page.includes('WM.outdoor') && page.includes('WM.upcycling') && page.includes('<SpeakButton'));
+  assert.ok(!page.includes('localStorage') && !page.includes('storage()'), 'the windmill adds no new saved state');
+  assert.equal(HUNT_TARGETS.length, 17);
+  assert.deepEqual(Object.keys(TIDY), ['toys', 'clothes']);
+});
+
+test('windmill: texts reused from the tidy-up task stay linked (src is "family" and the translation is the very same object); a new word or sentence is never one the other tasks already have', () => {
+  const tidySentences = Object.values(TIDY).flatMap((a) => a.sentences);
+  const tidyWords = Object.values(TIDY).flatMap((a) => a.words);
+  const lemmas = new Set(LEXEMES.map((l) => l.lemma.toLowerCase()));
+  const family = [WM.inviteSay, WM.steps[2].say, WM.outdoor[2].say[0]];
+  for (const s of family) { assert.equal(s.src, 'family', s.de); assert.ok(tidySentences.some((x) => x.de === s.de && x.tr === s.tr), s.de); }
+  const falten = WM.words.find((w) => w.de === 'falten');
+  assert.equal(falten.src, 'family'); assert.ok(tidyWords.some((x) => x.tr === falten.tr));
+  for (const s of wmSentences().filter((x) => x.src === 'new')) assert.ok(!tidySentences.some((x) => x.de === s.de), `${s.de} already exists in the tidy-up task`);
+  for (const w of WM.words.filter((x) => x.src === 'new')) assert.ok(!tidyWords.some((x) => x.de === w.de) && !lemmas.has(w.de.replace(/^(der|die|das) /, '').toLowerCase()), `${w.de} is not new`);
 });
