@@ -9,7 +9,7 @@ export const isLastChildItem = (index: number): boolean => index === CHILD_TOTAL
 // appLanguage is the only stored language preference. Interface text, teaching translations and parent help all follow it.
 // The learning language is fixed to German and is not stored.
 export type Progress = {version:1;appLanguage:Lang;mode:'child'|'mother';child:{index:number;completed:boolean;paused:boolean};adult:{step:number;completed:boolean;paused:boolean};tasks:boolean[]};
-export const initialProgress = (): Progress => ({version:1,appLanguage:'zh',mode:'child',child:{index:0,completed:false,paused:false},adult:{step:0,completed:false,paused:false},tasks:[false,false,false]});
+export const initialProgress = (): Progress => ({version:1,appLanguage:'en',mode:'child',child:{index:0,completed:false,paused:false},adult:{step:0,completed:false,paused:false},tasks:[false,false,false]});
 export const storageKey = 'kleine-welten-v1';
 export function parseProgress(raw:string|null):Progress {
  const fallback=initialProgress();
@@ -17,8 +17,8 @@ export function parseProgress(raw:string|null):Progress {
   const p=JSON.parse(raw || 'null');if(p?.version!==1)return fallback;
   const bounded=(n:unknown,max:number)=>Number.isInteger(n)&&typeof n==='number'&&n>=0&&n<=max?n:0;
   const index=bounded(p.child?.index,CHILD_TOTAL),step=bounded(p.adult?.step,4);
-  // Language preference order: appLanguage (current), then `language` (oldest single-language saves), then `familyLanguage` (dual-selector saves), then zh.
-  const appLanguage:Lang=[p.appLanguage,p.language,p.familyLanguage].find(isLang) ?? 'zh';
+  // Language preference order: appLanguage (current), then `language` (oldest single-language saves), then `familyLanguage` (dual-selector saves), then en.
+  const appLanguage:Lang=[p.appLanguage,p.language,p.familyLanguage].find(isLang) ?? 'en';
   return {version:1,appLanguage,mode:p.mode==='mother'?'mother':'child',child:{index,completed:index===CHILD_TOTAL,paused:p.child?.paused===true&&index<CHILD_TOTAL},adult:{step,completed:step===4,paused:p.adult?.paused===true&&step<4},tasks:Array.from({length:3},(_,i)=>p.tasks?.[i]===true)};
  } catch{return fallback;}
 }

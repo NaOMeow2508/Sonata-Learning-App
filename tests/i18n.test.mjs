@@ -32,10 +32,10 @@ test('旧版 language 字段迁移为 appLanguage，学习数据不变，不再�
   assert.deepEqual(p.tasks,[true,false,true]);
 });
 
-test('旧版 language 为 zh 或缺失时迁移为中文',()=>{
+test('旧版 language 为 zh 时保留中文，缺失时默认英语',()=>{
   assert.equal(parseProgress(JSON.stringify({version:1,language:'zh'})).appLanguage,'zh');
-  assert.equal(parseProgress(JSON.stringify({version:1})).appLanguage,'zh');
-  assert.equal(parseProgress(JSON.stringify({version:1,language:'fr'})).appLanguage,'zh');
+ assert.equal(parseProgress(JSON.stringify({version:1})).appLanguage,'en');
+ assert.equal(parseProgress(JSON.stringify({version:1,language:'fr'})).appLanguage,'en');
 });
 
 test('已保存的 appLanguage 优先；缺失时依次兼容 language 与 familyLanguage',()=>{
@@ -56,9 +56,9 @@ test('双语言设置版本的存储数据保留全部学习进度，并只留�
   assert.deepEqual(p.tasks,[true,true,false]);
 });
 
-test('初始进度只有一个语言偏好，默认中文',()=>{
+test('初始进度只有一个语言偏好，默认英语',()=>{
   const p=initialProgress();
-  assert.equal(p.appLanguage,'zh');
+ assert.equal(p.appLanguage,'en');
   assert.equal('familyLanguage' in p,false);
 });
 
